@@ -382,3 +382,17 @@ article.prose > h2:first-child{margin-top:30px}
 @media (max-width:560px){.pagenav a{min-width:0;flex:1;padding:12px 14px;font-size:15px}}
 .yt{position:relative;aspect-ratio:16/9;margin:22px 0 30px;border:1px solid var(--line);background:#000;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.pcontact{container-type:inline-size}
+.pcontact .btns{flex-wrap:nowrap;gap:8px}
+.pcontact .btn{padding:11px 15px;white-space:nowrap}
+@container (max-width:450px){
+  .pcontact .btns{display:grid;grid-template-columns:1fr 1fr}
+  .pcontact .btn.email{grid-column:1 / -1}
+  .pcontact .btn{text-align:center;justify-content:center}
+}
+
+.feed2{margin-top:22px}
+.feed .feed2 img{display:block;width:100%;height:auto}
+.feed .feed2 img{aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.feed .feed2 .label{top:auto;bottom:12px}
