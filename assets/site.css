@@ -140,6 +140,7 @@ code{font:.95em var(--mono);background:var(--chip);border:1px solid var(--line);
 .bar .fill{height:100%;width:var(--v);transform-origin:left;animation:fill 1.4s cubic-bezier(.2,.8,.2,1) both}
 .bar.hp .fill{background:linear-gradient(90deg,var(--green),var(--teal))}
 .bar.mp .fill{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.bar.ux .fill{background:linear-gradient(90deg,var(--cyan),var(--blue))}
 .bar.xp .fill{background:linear-gradient(90deg,var(--orange),var(--yellow))}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
@@ -295,8 +296,9 @@ article.prose{background:var(--panel);border:1px solid var(--line);padding:8px 4
 @media (max-width:640px){article.prose{padding:4px 20px 28px}}
 article.prose > h2:first-child{margin-top:30px}
 .steps + .chapter{margin-top:30px}
-.tabbed .chapter{display:none;margin-top:28px;padding-top:34px}
-.tabbed .chapter.show{display:block;animation:tabin .25s ease}
+.tabbed .chapter,.tabbed .tabpanel{display:none;margin-top:28px;padding-top:34px}
+.tabbed .tabpanel{margin-top:0;padding-top:0}
+.tabbed .chapter.show,.tabbed .tabpanel.show{display:block;animation:tabin .25s ease}
 .tabbed .chapter::before{display:none}
 @keyframes tabin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .steps[data-tabs] .step{cursor:pointer}
@@ -350,3 +352,33 @@ article.prose > h2:first-child{margin-top:30px}
 .pagehead.compact h1{font-size:clamp(30px,4.2vw,46px)}
 .pagehead.compact .lede{margin-bottom:6px}
 @media (max-width:560px){.steps[data-tabs]{grid-template-columns:1fr 1fr;gap:10px}.steps[data-tabs] .step p{display:none}.steps[data-tabs] .step .body{padding:10px 12px 12px}.steps[data-tabs] .step h3{font-size:15px}}
+.proof{display:grid;grid-template-columns:1.68fr 1fr;gap:18px;margin-top:30px;align-items:start}
+.proof figure{margin:0}
+.proof .media{display:block;aspect-ratio:auto}
+.proof img{display:block;width:100%;height:auto}
+.proof figcaption{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.55}
+.proof figcaption b{display:block;font:600 15px var(--display);color:var(--ink);letter-spacing:.02em;margin-bottom:2px}
+@media (max-width:760px){.proof{grid-template-columns:1fr}}
+
+.tabbed article.prose .tabpanel > h2:first-of-type{margin-top:30px}
+.toc.tabs a.active{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.toc.tabs{position:sticky;top:62px;z-index:5;padding:10px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pager{display:flex;justify-content:flex-end;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{font:600 13px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.sidecards[data-tabs] .card{cursor:pointer}
+.sidecards[data-tabs] .card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
+.sidecards[data-tabs] .card:hover{text-decoration:none;transform:translateY(-3px)}
+.tabhint{margin-top:16px}@media (max-width:760px){.toc.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.toc.tabs::-webkit-scrollbar{display:none}.toc.tabs a{white-space:nowrap;flex:none}}
+
+.pagenav{display:flex;gap:14px;margin:72px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.pagenav a{display:flex;flex-direction:column;gap:5px;min-width:220px;padding:14px 20px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:600 17px var(--display);letter-spacing:.02em;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:border-color .2s,transform .2s}
+.pagenav a:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-2px)}
+.pagenav a span{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.pagenav .prev span::before{content:"← "}
+.pagenav .next{margin-left:auto;align-items:flex-end;text-align:right}
+.pagenav .next span::after{content:" →"}
+.pagenav .next span{color:var(--cyan)}
+@media (max-width:560px){.pagenav a{min-width:0;flex:1;padding:12px 14px;font-size:15px}}
+.yt{position:relative;aspect-ratio:16/9;margin:22px 0 30px;border:1px solid var(--line);background:#000;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

@@ -25,49 +25,83 @@
     <p class="lede">Things I built on my own time because I wanted to see if they'd work.</p>
   </header>
 
-  <div class="sidecards">
-    <article class="card">
+  <div class="sidecards" data-tabs="none">
+    <a class="card" href="#toybox">
       <div class="media"><img src="assets/img/toybox.jpg" alt="A furnished VR room with several downloaded Shiba Inu models sitting in it" loading="lazy"></div>
       <div class="body">
         <span class="meta">Unity · glTF · Photon</span>
         <h3>VR Multiplayer Toybox</h3>
-        <p>I wanted to mess around with friends in VR and tell stories, and game engines only let you use models that are already in the build. So this pulls any model off Sketchfab while you play, kind of like an infinite toy box. It logs in with OAuth 2.0, downloads the glTF and imports it at runtime with glTFast, then makes it grabbable.</p>
-        <p>Multiplayer was the hard part. Photon expects every object to be a prefab built ahead of time, so I synced the object lists and IDs between players by hand. When someone's download was slower, they got a placeholder until the real model arrived.</p>
-        <p>It took months of evenings. The setup is a bit fragile now that I know more, and I'd like to rebuild it someday.</p>
+        <p>Pull any 3D model off the internet while you play, and share it with friends in VR. My first real go at runtime model loading and networked multiplayer.</p>
+        <span class="link">Read the write-up ↓</span>
       </div>
-    </article>
-
-    <article class="card">
-      <div class="media">
-        <svg viewBox="0 0 640 360" role="img" aria-label="Sketch of the AI Assistant: a small core in the middle, swappable modules around it, every tool call passing through one permission gate.">
-          <rect width="640" height="360" fill="var(--panel)"/>
-          <g fill="none" stroke="var(--line-strong)" stroke-width="1.5">
-            <path d="M320 180 L170 90 M320 180 L470 90 M320 180 L170 270 M320 180 L470 270"/>
-          </g>
-          <g font-family="Share Tech Mono, monospace" font-size="15" text-anchor="middle">
-            <rect x="255" y="140" width="130" height="80" rx="8" fill="color-mix(in srgb, var(--orange) 18%, transparent)" stroke="var(--orange)"/>
-            <text x="320" y="176" fill="var(--ink)">core</text>
-            <text x="320" y="198" fill="var(--muted)" font-size="12">+ permission gate</text>
-            <g fill="color-mix(in srgb, var(--cyan) 12%, transparent)" stroke="var(--cyan)">
-              <rect x="105" y="62" width="130" height="56" rx="8"/><rect x="405" y="62" width="130" height="56" rx="8"/>
-              <rect x="105" y="242" width="130" height="56" rx="8"/><rect x="405" y="242" width="130" height="56" rx="8" stroke-dasharray="6 5"/>
-            </g>
-            <text x="170" y="95" fill="var(--ink)">module</text><text x="470" y="95" fill="var(--ink)">module</text>
-            <text x="170" y="275" fill="var(--ink)">module</text><text x="470" y="275" fill="var(--muted)">swap in…</text>
-          </g>
-        </svg>
-      </div>
+    </a>
+    <a class="card" href="#assistant">
+      <div class="media"><img src="assets/img/ai_assistant.jpg" alt="The AI Assistant UI: a Main Assistant pane on the left showing a worker agent's report, and a Talker chat pane on the right" loading="lazy" style="object-position:left top"></div>
       <div class="body">
         <span class="meta">Python · AI agents</span>
         <h3>AI Assistant</h3>
-        <p>An experiment in letting AI agents write the whole thing. I did the architecture: a small core, modules you can swap while it runs, every tool call going through one gate that checks permissions, and tests that fail if modules start reaching into each other.</p>
-        <p>The agents wrote the rest (~40k lines of Python) and mostly talk to each other in a chatroom of AI tabs. It's too early to say whether the structure really holds (there aren't enough modules yet), but so far it kind of does.</p>
-        <a class="link" href="https://github.com/sharramon/AI_Assistant">GitHub ↗</a>
+        <p>An experiment in letting AI agents write the whole thing. I did the architecture; the agents wrote ~40k lines of Python and mostly talk to each other in a chatroom of AI tabs.</p>
+        <span class="link">Read the write-up ↓</span>
       </div>
-    </article>
+    </a>
   </div>
+  <p class="muted small tabhint">Click a card to open its write-up.</p>
 
-  <div class="btns" style="margin:56px 0 0"><a class="btn" href="index.html">← Home</a></div>
+  <section class="chapter" id="toybox">
+    <div class="prose">
+      <p class="kicker">Side project · Unity</p>
+      <h2>VR Multiplayer Toybox</h2>
+      <span class="status base">Paused</span>
+      <p>This was my first real go at loading models at runtime and at networked multiplayer. It started with a fun problem: I wanted to mess around with friends in VR and tell stories. VR is supposed to be a place where your imagination is free, but game engines want every asset either in the build or stored somewhere they already know about (asset bundles, addressables). That felt limiting. What I wanted was to pull any model from anywhere and use it, like an infinite toy box.</p>
+      <p>So the project came down to two problems: get models off the internet and into the game while it runs, and make it multiplayer.</p>
+
+      <h3>Problem 1: downloading models at runtime</h3>
+      <p>After about a week of searching I landed on glTFast, a Unity library for loading glTF files quickly. That covered importing, as long as everything was glTF. I was starting to worry about converting other formats when I found out Sketchfab already offers a glTF download for its models. Lucky day.</p>
+      <p>Next was getting to Sketchfab from inside Unity. I spent about two weeks trying to learn enough web dev to do it from scratch, then admitted the problem was a bit big for me and bought a WebView asset. At $159.99 it was a spicy purchase, but worth it, since I mostly wanted to know whether the idea worked at all. The only web part left to learn was OAuth 2.0, so I learned how auth tokens work and how to get them from Sketchfab to download models.</p>
+      <p>Soon I could download a model, save the glTF locally and import it at runtime with glTFast. That sounds simple, but it took months of evenings. Each model also needed colliders and a grab script (also custom) so you could pick it up.</p>
+
+      <h3>Problem 2: multiplayer</h3>
+      <p>I went with Photon PUN. Unity builds games out of prefabs, objects made ahead of time, and Photon is built around that: it expects every networked object to exist before the game runs. Mine were created at runtime, so they had to be synced on the fly, and there was almost no documentation on how.</p>
+      <p>In the end I synced dictionaries and lists between players to keep track of the objects and the download order, and assigned object IDs by hand. Players also download at different speeds, so a slower player gets an empty placeholder that's swapped for the real model once it arrives.</p>
+
+      <p>In the end it looked like this:</p>
+      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/tn6iSOjtjsE" title="VR Multiplayer Toybox demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+      <h3>Where it stands</h3>
+      <p>I'd like to keep going with it. I know a lot more about coding now, and this hodgepodge setup is a little fragile. I'd also like to drop WebView, build my own UI and call the Sketchfab pages directly. Neither is a small job.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="assistant">
+    <div class="prose">
+      <p class="kicker">Side project · Python</p>
+      <h2>AI Assistant</h2>
+      <span class="status wip">In progress</span>
+      <p>This is an experiment in how far AI agents can take a project when one person only does the architecture. I designed the structure and the rules. The agents wrote the code (~40k lines of Python) and do most of their talking to each other in a chatroom of AI tabs. The aim is a personal assistant I can keep adding to for a long time without it turning into a mess.</p>
+
+      <h3>A small core and add-ons</h3>
+      <p>A small, stable core hosts everything else as modules: inputs like voice, outputs, views, tools, background workers, and the agents themselves. Modules can be added, swapped, turned off or reloaded while the app runs. The core is only what the app can't start without, and three rules keep it that way:</p>
+      <ol>
+        <li>The core never names an add-on.</li>
+        <li>Add-ons talk only through tools, events and contracts, never by importing each other's code.</li>
+        <li>Dependencies point one way: an add-on may need the core or another add-on, never the reverse.</li>
+      </ol>
+      <p>Tests fail if a module breaks these.</p>
+      <figure><img src="assets/img/ai_core_line.svg" alt="Diagram of the core line: the core box, add-ons that talk only through tools, events and contracts, and arrows that point one way" loading="lazy"><figcaption>The core line, from the project's docs.</figcaption></figure>
+
+      <h3>One door for every module</h3>
+      <p>Each module has a menu of items. Agents reach every menu through one MCP door that the core hosts, with three fixed tools: list the modules, show one menu, use an item. When an item is used, the core checks who's calling, asks me first if the item needs it, and runs it. The mic button, the viewer and other modules go through the same checks.</p>
+      <p>I could have made every module its own MCP server. But then calls would go around the core and skip the permission check, and callers that aren't agents would need a second path. With one door, the agents' tool list stays at three no matter how many modules are on.</p>
+      <figure><img src="assets/img/ai_modules_talk.svg" alt="Diagram of how modules talk: tool calls, commands and events, all through the core" loading="lazy"><figcaption>The three ways modules talk, all through the core.</figcaption></figure>
+
+      <h3>The agents</h3>
+      <p>The Talker talks with me, and the Main Assistant does the work and hands pieces to helper agents. Module agents (one for CVs, one for job search) work inside their own module's folder. Coordination goes through an Agent Hub, and tools go through the one door.</p>
+
+      <h3>Does it hold up?</h3>
+      <p>Too early to say. There aren't enough modules yet to really test the structure, but so far it kind of does.</p>
+    </div>
+  </section>
+  <nav class="pagenav" aria-label="More pages"><a class="prev" href="xr.html"><span>Previous</span>XR &amp; Sim</a><a class="next" href="writing.html"><span>Next</span>Writing</a></nav>
 </main>
 
 <footer class="wrap">© 2026 Chang Min Hur</footer>

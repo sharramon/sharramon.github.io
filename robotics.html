@@ -163,9 +163,9 @@
       <div class="prose">
         <p class="kicker">04 · Seeing around the robot</p>
         <h2>A live 3D map in the headset</h2>
-        <span class="status wip">In progress · simulation</span>
+        <span class="status wip">In progress · moving to the real G1</span>
         <p>Walking is the hard part for the operator, because the head camera can't show your feet or what's beside you. So the robot's lidar builds a rough mesh of the room, and the Quest draws it life-size around you, next to the camera feed. Each sensor does its own job; it isn't sensor fusion.</p>
-        <p>It's still in Isaac Sim, using the sim's true pose, and hasn't run on the real G1 yet.</p>
+        <p>So far it runs in Isaac Sim, using the sim's true pose. Putting it on the real G1 is what I'm working on now.</p>
         <div class="facts">
           <div class="fact"><b>277k</b><span>triangles at 90 fps in the Quest</span></div>
           <div class="fact"><b>~0.4%</b><span>FAST-LIO2 drift (KISS-ICP: 5–18%)</span></div>
@@ -210,13 +210,12 @@
       <div class="prose">
         <h3>A problem caught along the way</h3>
         <p>FAST-LIO2 is meant to replace the sim's perfect pose, but out of the box it diverged on the simulated walks. Its start-up assumes the robot is standing still while it estimates the gyro bias, and the robot wasn't. Starting the gyro bias at zero fixed it, and drift came down to about 0.4% of distance walked.</p>
-        <h3>What isn't done</h3>
-        <p>The target is changes showing up in the headset within a second of the lidar seeing them. I haven't measured that properly yet, so there's no latency number here until I have p50 and p95. There are also permanent blind spots where the robot's own body and head block the lidar.</p>
+        <h3>Next: putting it on the physical robot</h3>
+        <p>This is the step I'm working on right now. So far everything has run in Isaac Sim with the sim's perfect pose. On the real G1, the sim's sensor publishers get swapped for the real lidar and camera drivers, and FAST-LIO2 takes over the pose.</p>
       </div>
     </details>
   </section>
-
-  <div class="btns" style="margin:56px 0 0"><a class="btn" href="index.html">← Home</a><a class="btn" href="xr.html">XR &amp; Sim →</a></div>
+  <nav class="pagenav" aria-label="More pages"><a class="prev" href="index.html"><span>Previous</span>Home</a><a class="next" href="xr.html"><span>Next</span>XR &amp; Sim</a></nav>
 </main>
 
 <footer class="wrap">© 2026 Chang Min Hur</footer>

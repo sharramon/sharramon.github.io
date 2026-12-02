@@ -17,34 +17,94 @@
     loops.forEach(function (v) { v.play(); });
   }
 
-  // Step cards as tabs: show one chapter at a time
-  var tabs = document.querySelector('.steps[data-tabs]');
-  if (tabs) {
-    var steps = [].slice.call(tabs.querySelectorAll('a.step'));
-    var panels = steps.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  // Tabs: buttons that each show one panel, so pages don't become one long scroll.
+  // opts.none: start with nothing open. opts.top: element to scroll back to.
+  // opts.pager: add a "Next" link at the end of each panel.
+  function setupTabs(buttons, panels, opts) {
+    opts = opts || {};
+    if (!buttons.length) return;
     document.body.classList.add('tabbed');
-    var show = function (i, fromClick) {
-      steps.forEach(function (a, j) {
+    var ids = buttons.map(function (a) { return a.getAttribute('href').slice(1); });
+    var smooth = reduce ? 'auto' : 'smooth';
+    function show(i, how) {
+      buttons.forEach(function (a, j) {
         var on = j === i;
         a.classList.toggle('active', on);
         a.setAttribute('aria-selected', on ? 'true' : 'false');
-        if (panels[j]) {
-          panels[j].classList.toggle('show', on);
-          if (!on) panels[j].querySelectorAll('video').forEach(function (v) { v.pause(); });
+        panels[j].classList.toggle('show', on);
+        if (!on) {
+          panels[j].querySelectorAll('video').forEach(function (v) { v.pause(); });
+          // Reloading an embed stops it (YouTube keeps playing while hidden otherwise).
+          panels[j].querySelectorAll('iframe').forEach(function (f) { if (f.dataset.played) { f.src = f.src; delete f.dataset.played; } });
+        } else {
+          panels[j].querySelectorAll('iframe').forEach(function (f) { f.dataset.played = '1'; });
         }
       });
-      if (fromClick && history.replaceState) history.replaceState(null, '', '#' + panels[i].id);
-      if (fromClick && panels[i].getBoundingClientRect().top > window.innerHeight * 0.8) {
-        panels[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      }
-    };
-    steps.forEach(function (a, i) {
+      var hint = document.querySelector('.tabhint'); if (hint) hint.style.display = 'none';
+      if (how === 'load') return;
+      var target = (how && how.nodeType) ? how : null;
+      if (history.replaceState) history.replaceState(null, '', '#' + (target ? target.id : ids[i]));
+      if (target) { target.scrollIntoView({ behavior: smooth, block: 'start' }); return; }
+      var anchor = opts.top || panels[i], top = anchor.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.8) anchor.scrollIntoView({ behavior: smooth, block: 'start' });
+    }
+    buttons.forEach(function (a, i) {
       a.setAttribute('role', 'tab');
-      a.addEventListener('click', function (e) { e.preventDefault(); show(i, true); });
+      a.addEventListener('click', function (e) { e.preventDefault(); show(i, 'click'); });
     });
-    var start = 0;
-    panels.forEach(function (p, i) { if (p && location.hash === '#' + p.id) start = i; });
-    show(start, false);
+    // In-text links (references, figures) open the panel that holds their target.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || buttons.indexOf(a) >= 0 || a.hasAttribute('data-next')) return;
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      for (var k = 0; k < panels.length; k++) {
+        if (panels[k].contains(t)) { e.preventDefault(); show(k, t); return; }
+      }
+    });
+    if (opts.pager) {
+      panels.forEach(function (p, i) {
+        if (i === panels.length - 1) return;
+        var nav = document.createElement('div'); nav.className = 'pager';
+        var next = document.createElement('a');
+        next.href = '#' + ids[i + 1]; next.setAttribute('data-next', '');
+        next.textContent = 'Next: ' + buttons[i + 1].textContent + ' →';
+        next.addEventListener('click', function (e) { e.preventDefault(); show(i + 1, 'click'); });
+        nav.appendChild(next); p.appendChild(nav);
+      });
+    }
+    var hash = location.hash.slice(1), start = opts.none ? -1 : 0, hashEl = hash && document.getElementById(hash);
+    if (hashEl) panels.forEach(function (p, i) { if (p.contains(hashEl)) start = i; });
+    if (start >= 0) show(start, (hashEl && ids.indexOf(hash) < 0) ? hashEl : 'load');
+  }
+
+  // Robotics steps and side-project cards: each button's href names its panel.
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var btns = [].slice.call(box.querySelectorAll('a[href^="#"]'));
+    var pans = btns.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (pans.some(function (p) { return !p; })) return;
+    setupTabs(btns, pans, { none: box.getAttribute('data-tabs') === 'none' });
+  });
+
+  // Essays: split the article at each h2 the contents list points to.
+  var toc = document.querySelector('nav.toc'), art = document.querySelector('article.prose');
+  if (toc && art) {
+    var tlinks = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var heads = tlinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (heads.every(function (h) { return h && h.tagName === 'H2' && art.contains(h); })) {
+      var sections = [], cur = document.createElement('section');
+      cur.className = 'tabpanel'; sections.push(cur);
+      [].slice.call(art.childNodes).forEach(function (n) {
+        if (heads.indexOf(n) >= 0 && cur.querySelector('h2')) {
+          cur = document.createElement('section'); cur.className = 'tabpanel'; sections.push(cur);
+        }
+        cur.appendChild(n);
+      });
+      sections.forEach(function (s) { art.appendChild(s); });
+      var pans2 = heads.map(function (h) { return h.parentNode; });
+      toc.classList.add('tabs');
+      setupTabs(tlinks, pans2, { top: toc, pager: true });
+    }
   }
 
   var items = [].slice.call(document.querySelectorAll('.nav a.item[href^="#"]'));
