@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 humanoid XR teleoperation · Chang Min Hur</title>
+<meta name="description" content="A year of XR teleoperation on the Unitree G1: from Unitree's demo in Isaac Sim, to whole-body teleop over Wi-Fi on the real robot, an IROS 2026 workshop paper, and a live 3D map in the Quest.">
+<meta property="og:image" content="assets/video/full_teleop.jpg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Chang Min Hur</a>
+  <a class="item" href="index.html">Home</a>
+  <a class="item on" href="robotics.html">Robotics</a>
+  <a class="item" href="xr.html">XR &amp; Sim</a>
+  <a class="item" href="side.html">Side projects</a>
+  <a class="item" href="writing.html">Writing</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="pagehead narrow compact">
+    <p class="kicker">Robotics · Nov 2025 – now</p>
+    <h1>G1 humanoid XR teleoperation</h1>
+    <p class="lede">A year of trying to let one person drive a Unitree G1 through a headset, walking and using its hands at the same time, without a cable.</p>
+    <p class="muted">My work at the Center for Resilient Autonomous Systems, UC Irvine. Four steps, in order. Pick one.</p>
+  </header>
+
+  <div class="steps" data-tabs role="tablist">
+    <a class="step" href="#starting-point">
+      <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/step1_xr_teleop.jpg"><source src="assets/video/step1_xr_teleop.mp4" type="video/mp4"></video></div>
+      <div class="body"><span class="n">01 · Starting point</span><h3>Unitree's demo, in sim</h3><p>Their open-source <code>xr_teleoperate</code> in Isaac Sim, used as downloaded.</p></div>
+    </a>
+    <a class="step mine" href="#my-stack">
+      <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/step2_teleop.jpg"><source src="assets/video/step2_teleop.mp4" type="video/mp4"></video></div>
+      <div class="body"><span class="n">02 · My stack</span><h3>Walking and hands, over Wi-Fi</h3><p>Whole-body control, pedals for the legs, and the robot's DDS tunneled over Wi-Fi.</p></div>
+    </a>
+    <a class="step mine" href="#paper">
+      <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/step3_iros.jpg"><source src="assets/video/step3_iros.mp4" type="video/mp4"></video></div>
+      <div class="body"><span class="n">03 · Paper</span><h3>IROS 2026 workshop</h3><p>Construction tasks on a real site. It worked, but slower than doing it by hand.</p></div>
+    </a>
+    <a class="step mine" href="#seeing-around">
+      <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/step4_meshing.jpg"><source src="assets/video/step4_meshing.mp4" type="video/mp4"></video></div>
+      <div class="body"><span class="n">04 · In progress</span><h3>Seeing around the robot</h3><p>A live lidar mesh and the robot's camera in the Quest. In simulation for now.</p></div>
+    </a>
+  </div>
+
+  <!-- 01 -->
+  <section class="chapter" id="starting-point">
+    <div class="chgrid">
+      <div class="prose">
+        <p class="kicker">01 · Starting point</p>
+        <h2>Unitree's xr_teleoperate, in Isaac Sim</h2>
+        <span class="status base">Used as downloaded</span>
+        <p>Unitree's open-source <a href="https://github.com/unitreerobotics/xr_teleoperate">xr_teleoperate</a> lets you drive the G1's arms and Inspire hands from a headset, in Isaac Sim or on the real robot. I used it as downloaded, so none of this code is mine.</p>
+        <p>It was a good way to learn the pieces: Isaac Sim, the Unitree SDK and its DDS topics, and how hand poses get retargeted onto robot fingers. It also showed what was missing. The robot can't walk, and you're wired to it.</p>
+      </div>
+      <div class="videoblock">
+        <video controls muted playsinline preload="none" poster="assets/video/full_xr_teleop.jpg"><source src="assets/video/full_xr_teleop.mp4" type="video/mp4"></video>
+        <p class="caption">Me at the desk in a Quest 3 (left), and the simulated G1 picking up cubes (right).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="chapter" id="my-stack">
+    <div class="chgrid">
+      <div class="prose">
+        <p class="kicker">02 · My stack</p>
+        <h2>Walking and hands together, over Wi-Fi</h2>
+        <span class="status done">Working on the real G1</span>
+        <p>So I built the whole-body version. XR tracking drives the arms and hands, GLYDR foot pedals drive walking through NVIDIA's GR00T whole-body controller, and a small mixer merges the two, so you can walk over to something and pick it up without switching modes.</p>
+        <p>It runs in Isaac Sim and on the real G1, and the operator is on Wi-Fi instead of a cable. I also led the five-person team's collaboration and mentored four students along the way.</p>
+      </div>
+      <div class="videoblock">
+        <video controls muted playsinline preload="none" poster="assets/video/full_teleop.jpg"><source src="assets/video/full_teleop.mp4" type="video/mp4"></video>
+        <p class="caption">The real G1 on its safety gantry, walking over, picking up a can and handing it off. Me on the left, feet on the pedals.</p>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>How the Wi-Fi part works</summary>
+      <div class="prose">
+        <p>The G1's DDS topics only show up if your PC sits on the robot's wired subnet. Putting everything on one subnet over Wi-Fi doesn't work either, because then nothing can tell robot traffic from router traffic.</p>
+        <p>So I moved the router onto its own subnet, pinned CycloneDDS on the robot's onboard computer to its ethernet port (otherwise it only finds a handful of the ~300 topics), and tunneled the topics over Wi-Fi with Zenoh. Nothing else in the stack had to know.</p>
+      </div>
+      <div class="diagram" role="img" aria-label="Network diagram: the operator PC with the Quest 3 and pedals connects over Wi-Fi to the router subnet; a Zenoh bridge on each side carries DDS topics to the robot's onboard computer, which talks to the robot over its wired subnet.">
+        <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <rect class="zone" x="10" y="20" width="390" height="190" rx="10"/>
+          <text x="24" y="42" class="sub">Router subnet (Wi-Fi)</text>
+          <rect class="zone" x="470" y="20" width="420" height="190" rx="10"/>
+          <text x="484" y="42" class="sub">Inside the robot</text>
+          <rect class="box" x="30" y="60" width="140" height="56" rx="8"/>
+          <text x="100" y="84" text-anchor="middle">Quest 3</text>
+          <text x="100" y="102" text-anchor="middle" class="sub">head + hand tracking</text>
+          <rect class="box" x="30" y="136" width="140" height="56" rx="8"/>
+          <text x="100" y="160" text-anchor="middle">GLYDR pedals</text>
+          <text x="100" y="178" text-anchor="middle" class="sub">walk, turn, squat</text>
+          <rect class="box accent" x="220" y="86" width="160" height="80" rx="8"/>
+          <text x="300" y="112" text-anchor="middle">Operator PC</text>
+          <text x="300" y="130" text-anchor="middle" class="sub">teleop + mixer, GR00T WBC</text>
+          <text x="300" y="148" text-anchor="middle" class="sub">Zenoh bridge</text>
+          <rect class="box accent" x="490" y="86" width="170" height="80" rx="8"/>
+          <text x="575" y="112" text-anchor="middle">Onboard computer</text>
+          <text x="575" y="130" text-anchor="middle" class="sub">Zenoh bridge</text>
+          <text x="575" y="148" text-anchor="middle" class="sub">CycloneDDS pinned to eth0</text>
+          <rect class="box" x="720" y="86" width="150" height="80" rx="8"/>
+          <text x="795" y="112" text-anchor="middle">G1 low-level</text>
+          <text x="795" y="130" text-anchor="middle" class="sub">motors, hands, state</text>
+          <text x="795" y="148" text-anchor="middle" class="sub">~300 DDS topics</text>
+          <path class="arrow" d="M170,88 L220,112" marker-end="url(#ah)" style="color:var(--muted)"/>
+          <path class="arrow" d="M170,164 L220,140" marker-end="url(#ah)" style="color:var(--muted)"/>
+          <path class="arrow hot" d="M380,118 L490,118" marker-end="url(#ah)" style="color:var(--accent)"/>
+          <path class="arrow hot" d="M490,136 L380,136" marker-end="url(#ah)" style="color:var(--accent)"/>
+          <text x="435" y="108" text-anchor="middle" class="sub">commands</text>
+          <text x="435" y="156" text-anchor="middle" class="sub">state</text>
+          <text x="435" y="78" text-anchor="middle">Wi-Fi</text>
+          <path class="arrow" d="M660,126 L720,126" marker-end="url(#ah)" style="color:var(--muted)"/>
+          <text x="690" y="116" text-anchor="middle" class="sub">wired</text>
+        </svg>
+      </div>
+      <div class="prose">
+        <p>What I haven't done yet is a proper latency breakdown of the control path (headset to motors, p50/p95, where the time goes). It's fast enough for the tasks in step 3, but "fast enough" isn't a number, so that's on the list.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 03 -->
+  <section class="chapter" id="paper">
+    <div class="chgrid">
+      <div class="prose">
+        <p class="kicker">03 · Paper</p>
+        <h2>Toward humanoid robots in construction</h2>
+        <span class="status done">IROS 2026 Workshop on the Future of Construction</span>
+        <p>We took the system to a real construction site and tried two tasks: carrying tools and painting a surface. My part was the teleoperation stack and getting it running on the real G1.</p>
+        <div class="facts">
+          <div class="fact"><b>100%</b><span>tool transport</span></div>
+          <div class="fact"><b>80%</b><span>surface painting</span></div>
+          <div class="fact"><b>Slower</b><span>than by hand, by a lot</span></div>
+        </div>
+        <p>It works, but a person doing the job directly is much faster. That's a big part of why I started on step 4.</p>
+        <p class="small muted"><a href="https://arxiv.org/abs/2610.00718">arXiv 2610.00718 ↗</a> · P. Ali Pour, D. R. Martin, C. M. Hur, B. Zhang, T. Zhou, B. T. Lichter, S. Stanfield, P. Khargonekar, M. A. Al Faruque.</p>
+      </div>
+      <div class="videoblock">
+        <video controls muted playsinline preload="none" poster="assets/video/full_iros.jpg"><source src="assets/video/full_iros.mp4" type="video/mp4"></video>
+        <p class="caption">The paper video: setup, tool transport, painting and trash clean-up. Supported by Genova Construction.</p>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>Why construction</summary>
+      <div class="prose">
+        <p>Construction has a labor shortage and a lot of dangerous work, and humanoid autonomy isn't there yet, so teleoperation is the near-term option. The two tasks came from the O*NET occupational database. Teleop also happens to produce the demonstration data you'd need to train autonomy later.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 04 -->
+  <section class="chapter" id="seeing-around">
+    <div class="chgrid">
+      <div class="prose">
+        <p class="kicker">04 · Seeing around the robot</p>
+        <h2>A live 3D map in the headset</h2>
+        <span class="status wip">In progress · simulation</span>
+        <p>Walking is the hard part for the operator, because the head camera can't show your feet or what's beside you. So the robot's lidar builds a rough mesh of the room, and the Quest draws it life-size around you, next to the camera feed. Each sensor does its own job; it isn't sensor fusion.</p>
+        <p>It's still in Isaac Sim, using the sim's true pose, and hasn't run on the real G1 yet.</p>
+        <div class="facts">
+          <div class="fact"><b>277k</b><span>triangles at 90 fps in the Quest</span></div>
+          <div class="fact"><b>~0.4%</b><span>FAST-LIO2 drift (KISS-ICP: 5–18%)</span></div>
+        </div>
+      </div>
+      <div class="videoblock">
+        <video controls muted playsinline preload="none" poster="assets/video/full_meshing.jpg"><source src="assets/video/full_meshing.mp4" type="video/mp4"></video>
+        <p class="caption">Left: the Quest 3 view, with the robot's mesh (cyan) drawn around my real room and its camera feed above. Right: Isaac Sim and the lidar in RViz.</p>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>How it works</summary>
+      <div class="prose">
+        <ul>
+          <li>The head lidar (a Livox Mid-360) feeds <a href="https://github.com/nvidia-isaac/nvblox">nvblox</a> on the PC, which builds a TSDF mesh in blocks of 5 cm voxels. That reaches about 3.3 m from the lidar.</li>
+          <li>Only the blocks that changed get sent to the headset, about once a second, over their own reliable channel. The robot's pose goes separately and much more often. Video is lossy and frame-based, and a map has to arrive exactly, so they get separate paths.</li>
+          <li>The Quest page (WebXR) draws the blocks around you at real scale. The camera sits on a two-servo neck that turns when you turn your head.</li>
+          <li>Moving to the real robot should only mean swapping the sim's sensor publishers for the real drivers. Nothing downstream changes.</li>
+        </ul>
+      </div>
+      <div class="diagram" role="img" aria-label="Mapping pipeline: lidar to nvblox on the PC, changed mesh blocks to the Quest over a reliable channel; robot pose as a separate fast stream; camera video as a separate stream.">
+        <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <rect class="box" x="20" y="30" width="150" height="50" rx="8"/><text x="95" y="52" text-anchor="middle">Lidar</text><text x="95" y="68" text-anchor="middle" class="sub">Mid-360</text>
+          <rect class="box" x="20" y="96" width="150" height="50" rx="8"/><text x="95" y="118" text-anchor="middle">Pose</text><text x="95" y="134" text-anchor="middle" class="sub">sim truth → FAST-LIO2</text>
+          <rect class="box" x="20" y="162" width="150" height="50" rx="8"/><text x="95" y="184" text-anchor="middle">Camera</text><text x="95" y="200" text-anchor="middle" class="sub">on the servo neck</text>
+          <rect class="box accent" x="250" y="40" width="170" height="90" rx="8"/><text x="335" y="70" text-anchor="middle">nvblox (PC)</text><text x="335" y="88" text-anchor="middle" class="sub">TSDF → mesh blocks</text><text x="335" y="106" text-anchor="middle" class="sub">5 cm voxels</text>
+          <rect class="box accent" x="490" y="40" width="160" height="90" rx="8"/><text x="570" y="70" text-anchor="middle">PC hub</text><text x="570" y="88" text-anchor="middle" class="sub">changed blocks only</text><text x="570" y="106" text-anchor="middle" class="sub">reliable map channel</text>
+          <rect class="box" x="720" y="60" width="160" height="110" rx="8"/><text x="800" y="96" text-anchor="middle">Quest 3</text><text x="800" y="114" text-anchor="middle" class="sub">WebXR page</text><text x="800" y="132" text-anchor="middle" class="sub">mesh + video, life-size</text>
+          <path class="arrow" d="M170,55 L250,70" marker-end="url(#ah2)" style="color:var(--muted)"/>
+          <path class="arrow" d="M170,121 L250,100" marker-end="url(#ah2)" style="color:var(--muted)"/>
+          <path class="arrow hot" d="M420,85 L490,85" marker-end="url(#ah2)" style="color:var(--accent)"/>
+          <path class="arrow hot" d="M650,95 L720,105" marker-end="url(#ah2)" style="color:var(--accent)"/>
+          <text x="685" y="86" text-anchor="middle" class="sub">~1/s</text>
+          <path class="arrow" d="M170,128 C 450,160 600,150 720,135" marker-end="url(#ah2)" style="color:var(--muted)"/>
+          <text x="470" y="160" text-anchor="middle" class="sub">pose, fast stream</text>
+          <path class="arrow" d="M170,187 C 450,205 620,190 720,160" marker-end="url(#ah2)" style="color:var(--muted)"/>
+          <text x="470" y="206" text-anchor="middle" class="sub">video</text>
+        </svg>
+      </div>
+      <div class="prose">
+        <h3>A problem caught along the way</h3>
+        <p>FAST-LIO2 is meant to replace the sim's perfect pose, but out of the box it diverged on the simulated walks. Its start-up assumes the robot is standing still while it estimates the gyro bias, and the robot wasn't. Starting the gyro bias at zero fixed it, and drift came down to about 0.4% of distance walked.</p>
+        <h3>What isn't done</h3>
+        <p>The target is changes showing up in the headset within a second of the lidar seeing them. I haven't measured that properly yet, so there's no latency number here until I have p50 and p95. There are also permanent blind spots where the robot's own body and head block the lidar.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="btns" style="margin:56px 0 0"><a class="btn" href="index.html">← Home</a><a class="btn" href="xr.html">XR &amp; Sim →</a></div>
+</main>
+
+<footer class="wrap">© 2026 Chang Min Hur</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

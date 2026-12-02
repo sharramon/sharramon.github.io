@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence, flow and engagement · Chang Min Hur</title>
+<meta name="description" content="Notes on presence, flow and engagement in virtual reality. Written 2020–21.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Chang Min Hur</a>
+  <a class="item" href="../index.html">Home</a>
+  <a class="item" href="../robotics.html">Robotics</a>
+  <a class="item" href="../xr.html">XR &amp; Sim</a>
+  <a class="item" href="../side.html">Side projects</a>
+  <a class="item on" href="../writing.html">Writing</a>
+</div></nav>
+<main class="wrap">
+  <header class="pagehead narrow">
+    <p class="kicker">Writing · 2020–21</p>
+    <h1>Presence, flow and engagement</h1>
+    <p class="lede">The usual story is that VR is engaging because it makes you feel like you're there. I read a few papers to see if that holds up, and it turns out presence is only part of it: flow, and whether you actually care about what's in front of you, matter a lot too.</p>
+    <p class="small muted">Written in 2020–21 while I was serving in the Republic of Korea Air Force. Lightly edited in 2026: typos fixed, a few mistakes corrected, references added.</p>
+    <nav class="toc">
+      <a href="#presence">Presence isn't engagement</a>
+      <a href="#flow">Flow</a>
+      <a href="#vr">What this means for VR</a>
+      <a href="#references">References</a>
+    </nav>
+  </header>
+  <article class="prose">
+    <p>There is a "general theory" in virtual reality that's always being talked about, and it goes something like this: VR is unique because it gives you a sense of presence (being there), which lets you engage with the virtual world like no other medium can.</p>
+    <p>What's interesting is that at first this quality of presence was thought to lead straight to engagement. It's still said that VR gives you "the illusion of 'being there'" in a place, "in spite of the fact that you know for sure that you are not actually there" (<a href="#ref-slater">Slater &amp; Sanchez-Vives, 2016</a>). And it's true that people in VR tend to react to objects as if they were real. But this by itself doesn't seem to lead to full engagement with VR content the way people expected.</p>
+    <p>It seems rather obvious when you think about it. If technology were the only thing needed for complete engagement, every VR game released would be an instant hit. That isn't the case, so the question is: why?</p>
+    <p>Below I go through three papers on VR and engagement and try to build a rough general model of how VR gets players engaged. Then I look at flow on its own, since it keeps coming up, and put the two together at the end.</p>
+
+    <h2 id="presence">Presence isn't engagement</h2>
+
+    <h3 id="mutterlein">Immersion, presence and interactivity</h3>
+    <p>The first paper is "The Three Pillars of Virtual Reality? Investigating the Roles of Immersion, Presence, and Interactivity" by Joschka Mütterlein (<a href="#ref-mutterlein">2018</a>).</p>
+    <p>It covers three features: immersion, telepresence and interactivity. Earlier papers are a little vague about what immersion means and often define it in a way that's confusingly close to presence. This paper tries to sort that out by giving immersion a flow-based definition and using the term telepresence for the usual idea of presence. Its definitions are:</p>
+    <ul>
+      <li><strong>Telepresence:</strong> a subjective feeling, given by the medium, that one is in another place.</li>
+      <li><strong>Immersion:</strong> the subjective experience of feeling totally involved in and absorbed by the activities conducted in a place or environment.</li>
+      <li><strong>Interactivity:</strong> the degree to which users of a medium can influence the form or content of the mediated environment.</li>
+    </ul>
+    <figure><img src="../assets/img/essays/presence/mutterlein-model.jpg" alt="Hand-drawn path model: interactivity to telepresence 0.244, interactivity to immersion 0.291, telepresence to immersion 0.459, immersion to satisfaction 0.275." loading="lazy"><figcaption>My sketch of the structural model and path coefficients from Mütterlein (2018).</figcaption></figure>
+    <p>The numbers are path coefficients from partial-least-squares structural equation modeling (PLS-SEM), run in SmartPLS. All of them were significant.</p>
+    <p>The strongest effect is (unsurprisingly) telepresence on immersion. What's not shown here is how little of satisfaction the model explains: immersion accounts for only about 7.5% of the variance in satisfaction (R² = 0.075). That's not a mystery. A single predictor of something as broad as "was I satisfied with this VR experience" usually leaves most of the variance unexplained, and the paper itself reads it as a sign that other factors, outside flow-based immersion, also drive satisfaction.</p>
+    <p>Let's look at the next paper and see what some of those factors might be.</p>
+
+    <h3 id="shin">Empathy and embodiment</h3>
+    <p>The second paper is "Empathy and embodied experience in virtual environment: To what extent can virtual reality stimulate empathy and embodied experience?" by Donghee Shin (<a href="#ref-shin">2018</a>).</p>
+    <p>Its central premise is that the active side of immersion, and its dynamic relationship with user cognition, are important. It wants to draw attention to the idea that immersion mainly comes from the user's cognition rather than being built into the technology. Put simply, users play an active role in adopting, consuming and experiencing VR stories.</p>
+    <p>To get at this, the paper covers five features: presence, flow, embodiment, empathy and engagement. Participants were split into four groups by two criteria:</p>
+    <ul>
+      <li>whether they used a low-immersion (2D screen) or high-immersion (headset) medium, and</li>
+      <li>whether they scored high or low on an empathy trait test.</li>
+    </ul>
+    <figure><img src="../assets/img/essays/presence/shin-groups.jpg" alt="Two-by-two grid: high or low immersion against high or low empathy, giving groups 1 to 4." loading="lazy"><figcaption>The four groups in Shin (2018). My own diagram.</figcaption></figure>
+    <p>The definitions given are:</p>
+    <ul>
+      <li><strong>Presence:</strong> immersion into a virtual space.</li>
+      <li><strong>Flow:</strong> a state of profound enjoyment and concentration experienced during an activity or performance.</li>
+      <li><strong>Empathy:</strong> the degree to which users assign meaning to stories.</li>
+      <li><strong>Embodiment:</strong> the degree to which users assign meaning to objects encountered in a mediated environment.</li>
+    </ul>
+    <p>The paper hypothesizes a model of how each part influences the others:</p>
+    <figure><img src="../assets/img/essays/presence/shin-model.jpg" alt="Hand-drawn model: presence leads to embodiment, flow and empathy, which each lead to engaging." loading="lazy"><figcaption>The hypothesized model from Shin (2018), redrawn by me.</figcaption></figure>
+    <p>The experiment then tested whether the model held for each group, using the VR documentary <em>The Displaced</em>, an emotionally driven piece about the hardships of three child refugees. Significant effects are drawn as solid lines and non-significant ones as dotted lines.</p>
+    <figure><img src="../assets/img/essays/presence/shin-group-results.jpg" alt="Four copies of the model, one per group, with solid lines for significant paths and dashed lines for non-significant paths." loading="lazy"><figcaption>Which paths were significant in each group, from Shin (2018), redrawn by me.</figcaption></figure>
+    <p>Group 1 showed significant paths all the way through, but groups 2 and 3 are the interesting ones. For the low-empathy group in VR (group 3), presence did lead to more embodiment, empathy and flow, but that didn't translate into more engagement. For the high-empathy group on a 2D screen (group 2), presence didn't do much for flow, embodiment or empathy, and they were engaged anyway.</p>
+    <p>So this suggests a two-tier process in media consumption: people who are more empathetic are more willing to engage with an empathetic story even with lower presence, while people with lower empathy have a harder time engaging even if the medium does give them higher presence.</p>
+    <p>(2026 note: this is weaker evidence than it looks. It's a comparison of small subgroups where a path counts as "there" or "not there" depending on whether it crossed the significance line in each group. A path being significant in one group and not in another doesn't show the groups actually differ.)</p>
+    <p>The paper argues that in VR, more presence doesn't always mean a more engaged player, which goes against the usual stance in VR. Player idiosyncrasies seem to matter in <em>how</em> people engage with VR content.</p>
+    <p>This fits with the first paper, where immersion explained only a small part of satisfaction. Embodiment and empathy, and how empathetic the person is to begin with, could be some of those missing factors. With that in mind, the flowchart for people with higher empathy traits might look something like this:</p>
+    <figure id="chart"><img src="../assets/img/essays/presence/engagement-flowchart.png" alt="Flowchart: telepresence leads to embodiment, flow and empathy, which all lead to engagement." loading="lazy"><figcaption>My own diagram: a working model of engagement in VR.</figcaption></figure>
+
+    <h3 id="sundar">Immersive journalism</h3>
+    <p>With this model in mind, on to the last paper: "Being There in the Midst of the Story: How Immersive Journalism Affects Our Perceptions and Cognitions" (<a href="#ref-sundar">Sundar, Kang &amp; Oprean, 2017</a>).</p>
+    <p>It looks at how experiencing the same story in three different ways (text, 360° video on a flat screen, a VR headset) affects six variables: being there, interaction, realism, empathy, story-sharing intention and trustworthiness. I'll skip realism and trustworthiness, since I think they're a little out of scope for the model here.</p>
+    <p>Two VR pieces were used: <em>The Displaced</em> and <em>The Click Effect</em>. <em>The Displaced</em> was, of course, picked as the highly empathetic one. <em>The Click Effect</em> follows divers and marine researchers studying how dolphins and whales communicate through vocalization, and was picked for its lower emotional involvement.</p>
+    <figure><img src="../assets/img/essays/presence/click-effect-displaced-posters.jpg" alt="Posters for The Click Effect and The Displaced." loading="lazy"><figcaption>Posters for <em>The Click Effect</em> (Vrse) and <em>The Displaced</em> (The New York Times), the two pieces used by Sundar et al. (2017).</figcaption></figure>
+    <figure><img src="../assets/img/essays/presence/sundar-results.png" alt="Six bar charts comparing text, 360 video and VR on being-there, interaction, realism, empathy, story sharing intention and trustworthiness." loading="lazy"><figcaption>Results by storytelling medium, from Sundar, Kang &amp; Oprean (2017).</figcaption></figure>
+    <p>The ones I care about are being there (telepresence), interaction (interactivity), empathy (empathy) and story-sharing intention (engagement).</p>
+    <p>I know labelling story-sharing intention as engagement is a little iffy, but my guess is that people who found the experience engaging or satisfying in some way would want to share it with others.</p>
+    <p>Unsurprisingly, the sense of being there goes up at each step as the medium gets more immersive (text → 360 video → VR). Interaction also goes up from text to 360 video and VR, though 360 video and VR weren't significantly different from each other.</p>
+    <p>What's not shown on the chart is that for <em>The Displaced</em>, the difference in empathy across media was much smaller than for <em>The Click Effect</em>. The paper's explanation is that an overload of empathy overrides what the technology adds.</p>
+
+    <h2 id="flow">Flow</h2>
+    <p>Flow kept coming up above, so I think it's worth looking at on its own, apart from VR. It's a big concept that has been studied independently of media for a long time, and understanding it as its own thing, separate from the presence–flow–engagement model <a href="#chart">above</a>, should help when thinking about it in the context of VR.</p>
+
+    <h3 id="what-is-flow">What is flow?</h3>
+    <p>Flow is a concept Mihaly Csikszentmihalyi came up with while researching happiness. Rather than his research papers, his book <em>Flow: The Psychology of Optimal Experience</em> (<a href="#ref-csikszentmihalyi">1990</a>) is the best way for a layperson to approach the topic.</p>
+    <figure><img src="../assets/img/essays/presence/csikszentmihalyi-flow-channel.jpg" alt="Challenge vs. skills graph with a diagonal flow channel between anxiety above and boredom below, and points A1 to A4." loading="lazy"><figcaption>The flow channel, from Csikszentmihalyi (1990).</figcaption></figure>
+    <p>This graph from the book shows that when a person starts out (A1) they're in flow, because their skill matches the challenge. As their skill grows past the challenge they get bored (A2). If the challenge outgrows their skill, they get anxious (A3). The ideal spot is A4, where skill and challenge rise together.</p>
+    <p>This model turned out to be incomplete, though: low skill with low challenge was later found to produce apathy, not flow. A more complete model was put forward in "The systematic assessment of flow in daily experience" (<a href="#ref-massimini">Massimini &amp; Carli, 1988</a>), shown below.</p>
+    <figure><img src="../assets/img/essays/presence/massimini-carli-channels.jpg" alt="Eight-channel model of challenge vs. skill: arousal, flow, control, boredom, relaxation, apathy, worry, anxiety." loading="lazy"><figcaption>The eight-channel model, after Massimini &amp; Carli (1988).</figcaption></figure>
+
+    <h3 id="difficulty">Difficulty</h3>
+    <p>In games (or any other activity), you want to keep moving from control → flow → arousal and back again. Arousal is where the player feels challenged and learns the game, and control is where they can relax between the hard parts. As you bounce between the two, the player ends up in flow, because you're building their confidence and challenging them at the same time.</p>
+    <p>A good way to do this looks something like this:</p>
+    <figure><img src="../assets/img/essays/presence/flow-oscillation.jpg" alt="Challenge vs. skill chart with a wavy line oscillating inside the flow channel." loading="lazy"><figcaption>Challenge oscillating inside the flow channel, from the blog post "The Flow Theory Applied to Game Design" (Berube, 2019).</figcaption></figure>
+    <p>The image is from a blog post (<a href="#ref-berube">Berube, 2019</a>), so it lacks the rigor of an academic paper, but it gets the point across. In the short term the player's skill is roughly constant, so you just keep moving the challenge up and down, with small, barely noticeable increases overall.</p>
+    <p>That overall increase is the difficulty curve, which is notoriously hard to get right.</p>
+    <p>Interestingly, Jenova Chen's master's thesis "Flow in Games" (<a href="#ref-chen">Chen, 2006</a>) takes a slightly more in-depth view of difficulty: everyone has a different level of mastery of the game and improves at a different speed.</p>
+    <figure><img src="../assets/img/essays/presence/chen-flow-zones.jpg" alt="Challenge vs. abilities chart with overlapping flow zones for hardcore and novice players and a red path through them." loading="lazy"><figcaption>Different players have different flow zones, from Chen (2006).</figcaption></figure>
+    <p>With this in mind, we'd want a game that can always take a step in whichever direction adjusts the difficulty to suit the player.</p>
+    <p>If you play games, it's probably obvious by now that many games have their own built-in ways of adjusting difficulty. PvP games use Elo-style ratings to match players with others of similar skill. Several RPGs (<em>The Witcher 3</em>, <em>Divinity: Original Sin</em> 1 and 2, <em>God of War</em>) let you change the difficulty setting mid-game, and even extremely grueling series like <em>Monster Hunter</em> and the <em>Souls</em> games let you call in other players to ease the challenge a little.</p>
+
+    <h3 id="flow-elements">Flow elements</h3>
+    <p>On top of this, Csikszentmihalyi gave a set of conditions that help with reaching flow. "Toward an Understanding of Flow in Video Games" (<a href="#ref-cowley">Cowley et al., 2008</a>) lists them in a table:</p>
+    <figure><img src="../assets/img/essays/presence/cowley-flow-elements.jpg" alt="Table of eight flow elements, from a challenging but tractable task to a lessened sense of identity." loading="lazy"><figcaption>Csikszentmihalyi's flow elements, as tabulated in Cowley et al. (2008).</figcaption></figure>
+    <p>Cowley et al. point out that many researchers have felt several of these conditions lend themselves naturally to games, and they give their own table matching flow elements to gameplay elements.</p>
+    <figure><img src="../assets/img/essays/presence/cowley-gameplay-elements.jpg" alt="Table mapping each flow element to a gameplay element, including telepresence and embodiment in the game avatar." loading="lazy"><figcaption>Flow elements mapped to gameplay elements, from Cowley et al. (2008).</figcaption></figure>
+    <p>What's interesting is that "telepresence" and "embodiment" sneak their way in here again. But I'll keep that in my back pocket for now, since it would blow up the scope.</p>
+    <p>Beyond that, it's easy to see how every flow element lends itself nicely to games. It's almost as if video games are an exercise in building flow-worlds.</p>
+    <p>To dig into this a bit more, here's an example of a game built on purpose around these rules of flow.</p>
+
+    <h3 id="flow-game">A game built for flow</h3>
+    <p>Back to Chen (<a href="#ref-chen">2006</a>) and his (rather successful) attempt to build a game around flow.</p>
+    <p>He argues that, out of the eight elements, the three core ones a video game must have to evoke flow are:</p>
+    <ol>
+      <li>As a premise, the game is intrinsically rewarding, and the player is up for playing it.</li>
+      <li>The game offers the right amount of challenge to match the player's ability, which lets them get deeply into the game.</li>
+      <li>The player feels a sense of personal control over the game activity.</li>
+    </ol>
+    <p>If you get these core parts right, many of the others (immersion, losing track of time, a lessened sense of self) follow. Chen doesn't give an explicit model of this, so I tried to cobble one together:</p>
+    <figure><img src="../assets/img/essays/presence/chen-flow-requirements.png" alt="Diagram: three requirements (intrinsically rewarding, right challenge, sense of control) with their flow elements, pointing to the flow state (full immersion, losing track of time, lessened identity)." loading="lazy"><figcaption>My own diagram of Chen's (2006) three core requirements and the flow state they lead to.</figcaption></figure>
+    <p>One interesting thing Chen adds is his take on Dynamic Difficulty Adjustment (DDA), where the game's difficulty changes according to the player's skill. This ties into the difficulty curve from earlier. Since we can't tell what level of mastery someone is at at every point in the game, Chen suggests we'd ideally want a game that can always take small steps in whichever direction suits the player, like this:</p>
+    <figure><img src="../assets/img/essays/presence/chen-dda-paths.jpg" alt="Challenge vs. abilities chart with a network of blue arrows and a red path that stays inside the flow zone." loading="lazy"><figcaption>Many possible paths through the game; the red arrows stay in the flow zone. From Chen (2006).</figcaption></figure>
+    <p>The red arrows show the path that would keep the player in flow.</p>
+    <p>What's interesting is that Chen also proposes giving the player a choice about whether they <em>want</em> the challenge lowered, by embedding those choices in the gameplay. This is meant to increase their feeling of control.</p>
+    <p>The choices need to be embedded in the gameplay, not a message popping up at regular intervals asking whether they'd like to change the difficulty. Chen's argument is that frequent choices like that would interrupt players who are already in the flow zone, and so work against the very feeling of control they're meant to give.</p>
+    <p>Chen made a game called <em>flOw</em> (heheh) that puts these ideas into practice. You play as a little organism that eats other organisms and evolves, which gives you a simple goal to follow and near-instant feedback on what you do.</p>
+    <p>You go down to the next level (more difficulty) by eating a red organism that's present in every level. You go back up a level (less difficulty) either by choosing to eat a blue organism or by getting hit by hostile organisms.</p>
+    <figure><img src="../assets/img/essays/presence/flow-game.jpg" alt="Title screen of the game flOw: a glowing segmented creature on a deep blue background." loading="lazy"><figcaption><em>flOw</em> (Jenova Chen, 2006; later released on PlayStation 3 by thatgamecompany).</figcaption></figure>
+    <p>Raising and lowering difficulty this way feels natural, and it helps keep the player from ever leaving their preferred zone between control, flow and arousal.</p>
+    <p>Playing it does in fact give you a sense of immersion, and I did lose track of time playing this weirdly simple game.</p>
+
+    <h3 id="oddities">Oddities</h3>
+    <p>All of the above is mostly about adjusting difficulty to induce flow, but the concept itself is much bigger than that. Csikszentmihalyi seems to suggest that anything that lowers "psychic entropy" helps with flow.</p>
+    <p>Most research deals with very active, skill-based ways of reaching flow. But there are some very passive activities that seem to lead to flow, or at least help us get there.</p>
+    <p>In "Effects of asynchronous music on flow states and shooting performance among netball players" (<a href="#ref-pates">Pates et al., 2003</a>), a small study with three players, self-selected music combined with imagery improved shooting for all three, and two of them reported more flow.</p>
+    <p>Even in <em>Flow</em>, Csikszentmihalyi (<a href="#ref-csikszentmihalyi">1990</a>) writes that one of the oldest and most popular functions of music is to focus the listener's attention on patterns that fit a desired mood. So it does seem like the passive activity of listening to music can help bring on flow.</p>
+    <p>There are also papers like "The conditions of flow in reading: Two studies of optimal experience" (<a href="#ref-mcquillan">McQuillan &amp; Conde, 1996</a>) and "Experiencing Flow While Viewing Art: Development of the Aesthetic Experience Questionnaire" (<a href="#ref-wanzer">Wanzer et al., 2020</a>), where seemingly passive aesthetic experiences seem to induce flow.</p>
+    <p>People making VR seem to have noticed this too: from what I've seen, a lot of the highest-rated VR experiences are rhythm games built around music. <em>Tetris Effect</em> (2018) takes a classic game and adds a near-psychedelic background and music, I assume to push flow further.</p>
+    <p>Even <em>flOw</em> seems to use this without making a big deal of it: its background music is pretty meditative.</p>
+    <p>That was a very surface-level look at flow and how games induce it. The general agreement is that matching skill with challenge is the most efficient way to induce flow in a video game, and Chen looks into the other conditions in more depth.</p>
+    <p>(2026 note: how to measure flow is still debated. Most studies rely on self-report questionnaires, and the different scales don't always agree, so I'd hold the findings in this area loosely.)</p>
+
+    <h2 id="vr">What this means for VR</h2>
+    <p>Going through the first two papers, I tried to build a working model of how player engagement in VR works. Engagement doesn't seem to depend purely on the technology giving better immersion. In fact, a player's predisposition toward empathy seems to be a good indicator of how likely they are to engage with a piece, no matter how immersive the medium is.</p>
+    <p>I don't want the takeaway to be that empathy is something you have to design for. I just want to point out that presence in a technological sense isn't the only piece needed to make engaging VR games. The player has to be led to care about the environment they're in, in some way.</p>
+    <p>Another thing I found very interesting is that the much more emotional piece seemed to overload people and closed the gap between the flat-screen 360° version and VR in how much empathy they felt.</p>
+    <p>Now that we have a handle on what flow <em>is</em>, it's not hard to see why inducing flow is a good route to player engagement. My impression (I didn't have a source for this then and don't have one now) is that VR seems better at getting people into flow than regular video games. Looking back at the <a href="#chart">flowchart</a>, the extra depth of telepresence and interactivity that VR offers should help with immersion in the task and with the player's sense of agency. But that's just a passing thought and would need more rigor to prove.</p>
+    <p>One odd thing about flow is that for all the talk about challenge and skill, passive aesthetic experiences seem to induce it too. I couldn't find <em>much</em> literature on this; research seems far more focused on using flow to get people engaged in activities. Maybe any activity that lowers psychic entropy, by giving us highly ordered, symbolic input or patterns of sound, is enough to pull us partly into flow.</p>
+    <p>For now, here's the chart with what I learned about flow added in:</p>
+    <figure><img src="../assets/img/essays/presence/engagement-flowchart-flow.png" alt="Updated flowchart: presence leads to embodiment, flow and empathy, which lead to engagement; the flow box lists requirements (freedom to concentrate, unambiguous goals, challenging but doable, feeling of control, immediate feedback) and results (full immersion in the task, losing track of time, lessened sense of identity)." loading="lazy"><figcaption>My own diagram: the engagement model with flow's requirements and results filled in.</figcaption></figure>
+    <p>A final random thought: the VR games with some longevity seem to be rhythm and shooting games, which lean much more on flow than on any narrative. Maybe that's because using presence to induce flow is a lot simpler than using presence to build deeper emotional connections to a world. If so, we've probably only picked the low-hanging fruit of flow in VR, and haven't come close to what VR is really capable of.</p>
+
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="ref-berube">Berube, D. (2019). The Flow Theory Applied to Game Design. <em>Game Developer</em> (blog post). <a href="https://www.gamedeveloper.com/design/the-flow-applied-to-game-design">gamedeveloper.com</a></li>
+      <li id="ref-chen">Chen, J. (2006). <em>Flow in Games</em>. Master's thesis, University of Southern California. <a href="https://www.jenovachen.com/flowingames/thesis.htm">jenovachen.com/flowingames</a></li>
+      <li id="ref-cowley">Cowley, B., Charles, D., Black, M., &amp; Hickey, R. (2008). Toward an understanding of flow in video games. <em>Computers in Entertainment</em>, 6(2), Article 20. <a href="https://doi.org/10.1145/1371216.1371223">doi:10.1145/1371216.1371223</a></li>
+      <li id="ref-csikszentmihalyi">Csikszentmihalyi, M. (1990). <em>Flow: The Psychology of Optimal Experience</em>. New York: Harper &amp; Row.</li>
+      <li id="ref-massimini">Massimini, F., &amp; Carli, M. (1988). The systematic assessment of flow in daily experience. In M. Csikszentmihalyi &amp; I. S. Csikszentmihalyi (Eds.), <em>Optimal Experience: Psychological Studies of Flow in Consciousness</em>. Cambridge University Press.</li>
+      <li id="ref-mcquillan">McQuillan, J., &amp; Conde, G. (1996). The conditions of flow in reading: Two studies of optimal experience. <em>Reading Psychology</em>, 17(2), 109–135. <a href="https://doi.org/10.1080/0270271960170201">doi:10.1080/0270271960170201</a></li>
+      <li id="ref-mutterlein">Mütterlein, J. (2018). The Three Pillars of Virtual Reality? Investigating the Roles of Immersion, Presence, and Interactivity. <em>Proceedings of the 51st Hawaii International Conference on System Sciences (HICSS)</em>. <a href="https://doi.org/10.24251/HICSS.2018.174">doi:10.24251/HICSS.2018.174</a></li>
+      <li id="ref-pates">Pates, J., Karageorghis, C. I., Fryer, R., &amp; Maynard, I. (2003). Effects of asynchronous music on flow states and shooting performance among netball players. <em>Psychology of Sport and Exercise</em>, 4(4), 415–427. <a href="https://doi.org/10.1016/S1469-0292(02)00039-0">doi:10.1016/S1469-0292(02)00039-0</a></li>
+      <li id="ref-shin">Shin, D. (2018). Empathy and embodied experience in virtual environment: To what extent can virtual reality stimulate empathy and embodied experience? <em>Computers in Human Behavior</em>, 78, 64–73. <a href="https://doi.org/10.1016/j.chb.2017.09.012">doi:10.1016/j.chb.2017.09.012</a></li>
+      <li id="ref-slater">Slater, M., &amp; Sanchez-Vives, M. V. (2016). Enhancing our lives with immersive virtual reality. <em>Frontiers in Robotics and AI</em>, 3, 74. <a href="https://doi.org/10.3389/frobt.2016.00074">doi:10.3389/frobt.2016.00074</a></li>
+      <li id="ref-sundar">Sundar, S. S., Kang, J., &amp; Oprean, D. (2017). Being there in the midst of the story: How immersive journalism affects our perceptions and cognitions. <em>Cyberpsychology, Behavior, and Social Networking</em>, 20(11), 672–682. <a href="https://doi.org/10.1089/cyber.2017.0271">doi:10.1089/cyber.2017.0271</a></li>
+      <li id="ref-wanzer">Wanzer, D., et al. (2020). Experiencing flow while viewing art: Development of the Aesthetic Experience Questionnaire. <em>Psychology of Aesthetics, Creativity, and the Arts</em>. <a href="https://doi.org/10.1037/aca0000203">doi:10.1037/aca0000203</a></li>
+    </ol>
+  </article>
+</main>
+<footer class="wrap"><a href="../writing.html">← All writing</a></footer>
+</body>
+</html>

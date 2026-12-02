@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side projects · Chang Min Hur</title>
+<meta name="description" content="Side projects: a VR toy box that pulls 3D models off the internet for multiplayer play, and an AI assistant written almost entirely by AI agents.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Chang Min Hur</a>
+  <a class="item" href="index.html">Home</a>
+  <a class="item" href="robotics.html">Robotics</a>
+  <a class="item" href="xr.html">XR &amp; Sim</a>
+  <a class="item on" href="side.html">Side projects</a>
+  <a class="item" href="writing.html">Writing</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="pagehead narrow">
+    <p class="kicker">Side projects</p>
+    <h1>Side projects</h1>
+    <p class="lede">Things I built on my own time because I wanted to see if they'd work.</p>
+  </header>
+
+  <div class="sidecards">
+    <article class="card">
+      <div class="media"><img src="assets/img/toybox.jpg" alt="A furnished VR room with several downloaded Shiba Inu models sitting in it" loading="lazy"></div>
+      <div class="body">
+        <span class="meta">Unity · glTF · Photon</span>
+        <h3>VR Multiplayer Toybox</h3>
+        <p>I wanted to mess around with friends in VR and tell stories, and game engines only let you use models that are already in the build. So this pulls any model off Sketchfab while you play, kind of like an infinite toy box. It logs in with OAuth 2.0, downloads the glTF and imports it at runtime with glTFast, then makes it grabbable.</p>
+        <p>Multiplayer was the hard part. Photon expects every object to be a prefab built ahead of time, so I synced the object lists and IDs between players by hand. When someone's download was slower, they got a placeholder until the real model arrived.</p>
+        <p>It took months of evenings. The setup is a bit fragile now that I know more, and I'd like to rebuild it someday.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media">
+        <svg viewBox="0 0 640 360" role="img" aria-label="Sketch of the AI Assistant: a small core in the middle, swappable modules around it, every tool call passing through one permission gate.">
+          <rect width="640" height="360" fill="var(--panel)"/>
+          <g fill="none" stroke="var(--line-strong)" stroke-width="1.5">
+            <path d="M320 180 L170 90 M320 180 L470 90 M320 180 L170 270 M320 180 L470 270"/>
+          </g>
+          <g font-family="Share Tech Mono, monospace" font-size="15" text-anchor="middle">
+            <rect x="255" y="140" width="130" height="80" rx="8" fill="color-mix(in srgb, var(--orange) 18%, transparent)" stroke="var(--orange)"/>
+            <text x="320" y="176" fill="var(--ink)">core</text>
+            <text x="320" y="198" fill="var(--muted)" font-size="12">+ permission gate</text>
+            <g fill="color-mix(in srgb, var(--cyan) 12%, transparent)" stroke="var(--cyan)">
+              <rect x="105" y="62" width="130" height="56" rx="8"/><rect x="405" y="62" width="130" height="56" rx="8"/>
+              <rect x="105" y="242" width="130" height="56" rx="8"/><rect x="405" y="242" width="130" height="56" rx="8" stroke-dasharray="6 5"/>
+            </g>
+            <text x="170" y="95" fill="var(--ink)">module</text><text x="470" y="95" fill="var(--ink)">module</text>
+            <text x="170" y="275" fill="var(--ink)">module</text><text x="470" y="275" fill="var(--muted)">swap in…</text>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="meta">Python · AI agents</span>
+        <h3>AI Assistant</h3>
+        <p>An experiment in letting AI agents write the whole thing. I did the architecture: a small core, modules you can swap while it runs, every tool call going through one gate that checks permissions, and tests that fail if modules start reaching into each other.</p>
+        <p>The agents wrote the rest (~40k lines of Python) and mostly talk to each other in a chatroom of AI tabs. It's too early to say whether the structure really holds (there aren't enough modules yet), but so far it kind of does.</p>
+        <a class="link" href="https://github.com/sharramon/AI_Assistant">GitHub ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="btns" style="margin:56px 0 0"><a class="btn" href="index.html">← Home</a></div>
+</main>
+
+<footer class="wrap">© 2026 Chang Min Hur</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

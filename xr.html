@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR &amp; Simulation · Chang Min Hur</title>
+<meta name="description" content="Three Apple Vision Pro apps, plus digital twins and multiplayer HoloLens work in Unity.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Chang Min Hur</a>
+  <a class="item" href="index.html">Home</a>
+  <a class="item" href="robotics.html">Robotics</a>
+  <a class="item on" href="xr.html">XR &amp; Sim</a>
+  <a class="item" href="side.html">Side projects</a>
+  <a class="item" href="writing.html">Writing</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="pagehead narrow">
+    <p class="kicker">XR &amp; Simulation · 2019 – now</p>
+    <h1>XR &amp; Simulation</h1>
+    <p class="lede">Before the robots, I spent a few years making 3D things that people look at through headsets. Most of the robotics work turned out to use the same skills, just with a robot on the other end.</p>
+  </header>
+
+  <section style="padding-top:40px">
+    <p class="kicker">Apple Vision Pro · WE-AR, 2023–24</p>
+    <h2>Three shipped apps</h2>
+    <p class="lede">At WE-AR I led a new five-person XR team, and we shipped three Vision Pro apps. A lot of the job was keeping them at 90 FPS on not much compute.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/avp_green_jacker.jpg"><source src="assets/video/avp_green_jacker.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <div class="title"><img src="assets/img/icon_green_jacker.png" alt=""><h3>Green Jacker!</h3></div>
+          <div><span class="chip star">★ Featured in Best Games</span></div>
+          <p>Mixed-reality shooter: aliens invade your actual room and you shoot them with a hand gesture.</p>
+          <a class="link" href="https://apps.apple.com/us/app/green-jacker/id6478096321">App Store ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/avp_space_pinball.jpg"><source src="assets/video/avp_space_pinball.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <div class="title"><img src="assets/img/icon_space_pinball.png" alt=""><h3>Space Pinball: Gravity Escape</h3></div>
+          <p>Pinball where you escape from a black hole. A tiny arcade machine sitting on your table.</p>
+          <a class="link" href="https://apps.apple.com/us/app/space-pinball-gravity-escape/id6480183019">App Store ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="media"><video data-loop muted loop playsinline preload="none" poster="assets/video/avp_safari_trip.jpg"><source src="assets/video/avp_safari_trip.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <div class="title"><img src="assets/img/icon_safari_trip.png" alt=""><h3>Safari Trip</h3></div>
+          <p>A window into the savanna opens in your room, and the animals walk up to you.</p>
+          <a class="link" href="https://apps.apple.com/us/app/safari-trip/id6499262006">App Store ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="caption">Published by WE-AR Inc. Clips are from the App Store previews.</p>
+  </section>
+
+  <section>
+    <p class="kicker">3D streaming · Dolby, 2026</p>
+    <h2>Making 3D small enough to stream</h2>
+    <div class="aside narrow">
+      <p class="muted" style="margin:0">I spent the summer as an XR intern at Dolby, working on their 3D streaming tool. The main job was getting content in a streamable, time-tracked GLB format from 1.4 GB down to 50 MB so it would stream at 90 FPS. I also designed a plugin architecture for the tool, built a Shader Graph → MaterialX → GLSL plugin, and wrote up three invention disclosures. Sadly there's nothing to show here, since it's all internal.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Heliosen, 2022–23</p>
+    <h2>Digital twins and HoloLens</h2>
+    <p class="muted">The videos are gone (the company asked me to take them down), so these are screenshots.</p>
+    <div class="strip">
+      <figure>
+        <div class="media"><img src="assets/img/heliosen_globe.jpg" alt="A city model on a globe sector viewed through a headset" loading="lazy"></div>
+        <figcaption><b>HoloLens globe, multiplayer</b>Took a PC globe viewer to HoloLens 2 and made it multiplayer with Photon and Azure Spatial Anchors. Players' globes lined up to within roughly 10 cm, depending on the day.</figcaption>
+      </figure>
+      <figure>
+        <div class="media"><img src="assets/img/heliosen_forest.jpg" alt="Terrain covered in forest, seen from above" loading="lazy"></div>
+        <figcaption><b>Forest digital twin</b>60,000 hectares and around 700,000 trees, built from shapefiles and terrain TIFFs. Got it from 30 to 60 FPS with LODs, object pooling, culling and some multithreading.</figcaption>
+      </figure>
+      <figure>
+        <div class="media"><img src="assets/img/heliosen_subway.jpg" alt="Inside a subway station model with a placement menu" loading="lazy"></div>
+        <figcaption><b>Subway CCTV placement</b>Place cameras in Korean subway stations and see what they cover. Raycast view cones, plus a floor map that shows the blind spots. My first project there, solo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="btns" style="margin:56px 0 0"><a class="btn" href="index.html">← Home</a><a class="btn" href="robotics.html">Robotics →</a></div>
+</main>
+
+<footer class="wrap">© 2026 Chang Min Hur</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
