@@ -411,3 +411,63 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 /* ---------- Pixel divider lines ---------- */
 .nav,.stats div,.pcontact,.pager,.pagenav{border-image:repeating-linear-gradient(90deg,var(--line-strong) 0 3px,transparent 3px 6px) 1}
+/* ---------- Scroll performance ----------
+   No live blur behind panels (recomputed every frame while scrolling); panels are a bit more opaque instead.
+   Page backdrop lives on its own fixed, GPU-composited layer instead of background-attachment:fixed. */
+:root{--panel:rgba(11,22,41,.9)}
+@media (prefers-color-scheme:light){:root{--panel:rgba(255,255,255,.88)}}
+.card,.step,.aside,.fact,.diagram,.player,.toc a,.cols>div,.strip .media,.media.framed,.nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+body{background:var(--bg)}
+html::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transform:translateZ(0);
+  background:
+    radial-gradient(1200px 700px at 12% -10%,rgba(56,232,255,.16),transparent 60%),
+    radial-gradient(900px 700px at 100% 30%,rgba(157,107,255,.16),transparent 60%),
+    radial-gradient(1000px 500px at 50% 115%,rgba(255,143,58,.12),transparent 65%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%)}
+@media (prefers-color-scheme:light){
+  body{background:#e7f3fa}
+  html::before{background:
+    radial-gradient(1000px 600px at 15% -10%,rgba(255,255,255,.9),transparent 60%),
+    radial-gradient(900px 600px at 100% 40%,rgba(157,107,255,.12),transparent 60%),
+    radial-gradient(900px 500px at 40% 110%,rgba(255,190,90,.22),transparent 65%),
+    linear-gradient(180deg,#bfe0f3 0%,#e7f3fa 45%,#f6fbfd 100%)}
+}
+body::before,html::after{transform:translateZ(0)}
+
+/* ---------- Scroll performance, part 2 (Safari) ----------
+   Texture is a tiny PNG tile instead of repeating gradients (Safari redraws those on the CPU).
+   Boxes that hold a playing video or embed are not clip-path'd, so the browser doesn't re-cut every video frame. */
+:root{--pix:url("img/pix_dark.png");--pix-size:3px 3px}
+@media (prefers-color-scheme:light){:root{--pix:url("img/pix_light.png")}}
+.card:has(video),.step:has(video),.media:has(video),.media.framed:has(video),.strip .media:has(video),.yt,.videoblock video{clip-path:none}
+video{transform:translateZ(0)}
+.ach,.toc.tabs{backdrop-filter:none;-webkit-backdrop-filter:none}
+.toc.tabs{background:color-mix(in srgb,var(--bg) 95%,transparent)}
+.feed .label i{will-change:opacity}
+
+/* Achievements: cheap hover (the glow shadow was clipped by clip-path anyway, but still repainted on every hover change while scrolling) */
+.ach{transition:transform .15s,border-color .15s;contain:layout paint}
+a.ach:hover{box-shadow:none;border-color:var(--r)}
+
+/* All content cards square, so video and image cards match */
+.card{clip-path:none}
+
+/* Achievements: square like the other cards; own GPU layer so scrolling never repaints them */
+.ach{clip-path:none;transform:translateZ(0);backface-visibility:hidden}
+a.ach:hover{transform:translate3d(0,-2px,0)}
+
+/* Cards with looping videos: own GPU layer */
+.card,.step{transform:translateZ(0);backface-visibility:hidden}
+
+/* Achievements: no hover animation (it fired over and over while scrolling past); links stay clickable */
+.ach{transition:none}
+a.ach:hover{transform:translateZ(0);border-color:color-mix(in srgb,var(--r) 45%,transparent)}
+/* Lift is back; while the page is scrolling, achievement cards ignore the cursor so the lift doesn't fire over and over */
+.ach{transition:transform .15s,border-color .15s}
+a.ach:hover{transform:translate3d(0,-2px,0);border-color:var(--r)}
+html.scrolling .items{pointer-events:none}
+/* Same for the page cards: keep the lift, but not while scrolling */
+.card{transition:transform .15s,border-color .15s}
+a.card:hover,.card:hover,.sidecards[data-tabs] .card:hover{transform:translate3d(0,-3px,0)}
+html.scrolling .explore,html.scrolling .cards,html.scrolling .steps,html.scrolling .sidecards{pointer-events:none}

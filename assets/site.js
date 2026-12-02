@@ -17,6 +17,14 @@
     loops.forEach(function (v) { v.play(); });
   }
 
+  // While scrolling, mark the page so hover effects (achievement lift) don't fire on every card passed.
+  var scrollTimer;
+  window.addEventListener('scroll', function () {
+    if (!scrollTimer) document.documentElement.classList.add('scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () { document.documentElement.classList.remove('scrolling'); scrollTimer = null; }, 150);
+  }, { passive: true });
+
   // Tabs: buttons that each show one panel, so pages don't become one long scroll.
   // opts.none: start with nothing open. opts.top: element to scroll back to.
   // opts.pager: add a "Next" link at the end of each panel.
