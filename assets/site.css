@@ -82,9 +82,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .nav .wrap{display:flex;align-items:center;gap:6px;height:62px}
 .nav .brand{margin-right:auto;display:flex;align-items:center;gap:10px;color:var(--ink);
   font:700 16px var(--display);letter-spacing:.06em;text-transform:uppercase}
-.nav .brand::before{content:"";width:22px;height:22px;flex:none;border:2px solid var(--cyan);border-radius:50%;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 20%,transparent),var(--glow);
-  background:radial-gradient(circle,var(--cyan) 0 3px,transparent 4px)}
+.nav .brand::before{content:"";width:24px;height:24px;flex:none;background:url("img/brand_sword.svg") center/contain no-repeat;image-rendering:pixelated}
 .nav .brand:hover{text-decoration:none}
 .nav a.item{position:relative;color:var(--muted);font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase;
   padding:8px 14px;white-space:nowrap;flex:none;clip-path:polygon(8px 0,100% 0,100% 25%,calc(100% - 2px) 25%,calc(100% - 2px) 50%,calc(100% - 4px) 50%,calc(100% - 4px) 75%,calc(100% - 6px) 75%,calc(100% - 6px) 100%,0 100%,0 75%,2px 75%,2px 50%,4px 50%,4px 25%,6px 25%,6px 0);transition:background .2s,color .2s}
