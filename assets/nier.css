@@ -218,3 +218,9 @@ a.card:hover,.card:hover,.step:hover,a.ach:hover,
 /* text links */
 .prose a,.related a{color:var(--section-act);text-decoration-color:rgba(var(--section-tint),.9)}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--section-act)}
+/* Nav stays the same on every page: inactive tabs neutral, only the current page's tab takes the section colour */
+.nav a.item{background:rgba(78,75,66,.08)}
+.nav a.item::before{background:var(--ink);opacity:.55}
+.nav a.item:hover{background:rgba(78,75,66,.18)}
+.nav a.item.on{background:var(--section-act)}
+.nav a.item.on::before{background:var(--paper-ink);opacity:1}
