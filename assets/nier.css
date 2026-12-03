@@ -236,3 +236,17 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 /* Step cards: text area stretches to the card bottom, so the selected (dark) fill covers the whole card
    even when its text is shorter than its neighbours'. */
 .step .body{flex:1}
+/* Hero, side by side: profile card and media column share the same top and bottom.
+   Card bottom = photo bottom. If the card is taller, the photo grows (cropped); if the media is taller,
+   the card's contact row moves to the bottom. The last caption hangs below and doesn't count. */
+@media (min-width:901px){
+  .hero{padding-bottom:64px}
+  .hero .grid{align-items:stretch}
+  .player{display:flex;flex-direction:column}
+  .player .pcontact{margin-top:auto}
+  .feed{display:flex;flex-direction:column}
+  .feed .feed2{flex:1 0 auto;display:flex;flex-direction:column}
+  .feed .feed2 .media{position:relative;flex:1 0 auto;aspect-ratio:16/10}
+  .feed .feed2 .media img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  .feed > .caption:last-child{position:absolute;top:100%;left:0;right:0}
+}
