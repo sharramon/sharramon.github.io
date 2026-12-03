@@ -265,3 +265,10 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 .nav a.item[href$="xr.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M3 8h18v8h-6l-3-3-3 3H3Z'/%3E%3C/svg%3E")}
 .nav a.item[href$="side.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M4 13h7v7H4Z M13 13h7v7h-7Z M13 4h7v7h-7Z'/%3E%3C/svg%3E")}
 .nav a.item[href$="writing.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M12 2L19 11L12 22L5 11Z M12 8.4a1.6 1.6 0 1 0 .001 0Z M11.3 12h1.4v8h-1.4Z'/%3E%3C/svg%3E")}
+
+/* page-to-page: crossfade, nav stays put (Chrome 126+, Safari 18.2+; others load normally) */
+@view-transition{navigation:auto}
+.nav{view-transition-name:topnav}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+::view-transition-group(topnav){animation-duration:0s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

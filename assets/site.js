@@ -25,6 +25,39 @@
     scrollTimer = setTimeout(function () { document.documentElement.classList.remove('scrolling'); scrollTimer = null; }, 150);
   }, { passive: true });
 
+  // Phone nav is a sideways-scrolling strip. Keep its position across page loads,
+  // and make sure the current page's tab is visible.
+  var strip = document.querySelector('.nav .wrap');
+  if (strip && strip.scrollWidth > strip.clientWidth) {
+    var saved = null;
+    try { saved = sessionStorage.getItem('navX'); } catch (e) {}
+    if (saved !== null) strip.scrollLeft = +saved;
+    var on = strip.querySelector('a.item.on');
+    if (on) {
+      var sr = strip.getBoundingClientRect(), r = on.getBoundingClientRect();
+      if (r.left < sr.left || r.right > sr.right) strip.scrollLeft += r.left - sr.left - (sr.width - r.width) / 2;
+    }
+  }
+  function saveStrip() { if (strip) try { sessionStorage.setItem('navX', strip.scrollLeft); } catch (e) {} }
+  window.addEventListener('pagehide', saveStrip);
+  if (strip) strip.addEventListener('click', saveStrip);
+
+  // Start loading a page as soon as a finger or pointer lands on its link.
+  // This only downloads it; the page opens on a normal tap, so cancelling still works.
+  var fetched = {};
+  var canPrefetch = (function () { try { return document.createElement('link').relList.supports('prefetch'); } catch (e) { return false; } })();
+  function warm(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.origin !== location.origin || a.target || /\.(jpe?g|png|mp4|pdf)$/i.test(a.pathname)) return;
+    var url = a.href.split('#')[0];
+    if (url === location.href.split('#')[0] || fetched[url]) return;
+    fetched[url] = true;
+    if (canPrefetch) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = url; document.head.appendChild(l); }
+    else if (window.fetch) fetch(url, { credentials: 'same-origin' }).catch(function () {});
+  }
+  document.addEventListener('touchstart', warm, { passive: true });
+  document.addEventListener('mouseover', warm);
+
   // Tabs: buttons that each show one panel, so pages don't become one long scroll.
   // opts.none: start with nothing open. opts.top: element to scroll back to.
   // opts.pager: add a "Next" link at the end of each panel.
