@@ -95,7 +95,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Type ---------- */
 section{padding:88px 0 20px}
-.kicker{display:inline-flex;align-items:center;gap:10px;font:18px/1 var(--mono);letter-spacing:.05em;color:var(--muted);margin:0 0 14px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:18px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px}
 .kicker::before{content:"";width:9px;height:9px;background:var(--accent);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em}
 h1{font-size:clamp(42px,6.4vw,70px);line-height:1;margin:0 0 16px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
@@ -472,7 +472,7 @@ html::before,body::before{display:none}
 
 /* Selected work: a plain list of real projects, with a pixel square as the selection marker */
 .worklist{margin:22px 0 4px}
-.worklist .head{font:16px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.worklist .head{font:16px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
 .worklist a{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 10px 8px 24px;color:var(--ink);border-bottom:1px dashed var(--line)}
 .worklist a::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3px;background:var(--line-strong)}
 .worklist a:hover,.worklist a:focus-visible{background:var(--chip);text-decoration:none}
