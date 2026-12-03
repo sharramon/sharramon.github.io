@@ -1,7 +1,6 @@
 /* Chang Min Hur: "player HUD" theme.
    Dark = night HUD (default look). Light = daytime sky HUD.
    Dominant: cyan, teal/green, blue, purple. Accent: yellow, orange, red. */
-@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=VT323&family=Inter:wght@400;500;600&display=swap");
 
 :root{
   --cyan:#38e8ff; --teal:#1fd1b5; --green:#5cf2a2; --blue:#4a86ff; --purple:#9d6bff;

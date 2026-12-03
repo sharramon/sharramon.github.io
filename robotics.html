@@ -18,8 +18,11 @@
 <meta name="twitter:title" content="G1 humanoid XR teleoperation · Chang Min Hur">
 <meta name="twitter:description" content="A year of XR teleoperation on the Unitree G1: from Unitree's demo in Isaac Sim, to whole-body teleop over Wi-Fi on the real robot, an IROS 2026 workshop paper, and a live 3D map in the Quest.">
 <meta name="twitter:image" content="https://sharramon.github.io/assets/img/og_card.jpg?v=nier4">
-<link rel="stylesheet" href="assets/site.css?v=e0abe26">
-<link rel="stylesheet" href="assets/nier.css?v=e0abe26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=VT323&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=aadac8d">
+<link rel="stylesheet" href="assets/nier.css?v=aadac8d">
 </head>
 <body>
 
@@ -65,7 +68,7 @@
       <div class="prose">
         <h2>Unitree's xr_teleoperate, in Isaac Sim</h2>
         <span class="status base">Used as downloaded</span>
-        <p>Unitree's open-source <a href="https://github.com/unitreerobotics/xr_teleoperate">xr_teleoperate</a> lets you drive the G1's arms and Inspire hands from a headset, in Isaac Sim or on the real robot. I used it as downloaded, so none of this code is mine.</p>
+        <p>Unitree's open-source <a href="https://github.com/unitreerobotics/xr_teleoperate" target="_blank" rel="noopener">xr_teleoperate</a> lets you drive the G1's arms and Inspire hands from a headset, in Isaac Sim or on the real robot. I used it as downloaded, so none of this code is mine.</p>
         <p>It was a good way to learn the pieces: Isaac Sim, the Unitree SDK and its DDS topics, and how hand poses get retargeted onto robot fingers. It also showed what was missing. The robot can't walk, and you're wired to it.</p>
       </div>
       <div class="videoblock">
@@ -151,7 +154,7 @@
           <div class="fact"><b>Slower</b><span>than by hand, by a lot</span></div>
         </div>
         <p>It works, but a person doing the job directly is much faster. That's a big part of why I started on step 4.</p>
-        <p class="small muted"><a href="https://arxiv.org/abs/2610.00718">arXiv 2610.00718 ↗</a> · P. Ali Pour, D. R. Martin, C. M. Hur, B. Zhang, T. Zhou, B. T. Lichter, S. Stanfield, P. Khargonekar, M. A. Al Faruque.</p>
+        <p class="small muted"><a href="https://arxiv.org/abs/2610.00718" target="_blank" rel="noopener">arXiv 2610.00718 ↗</a> · P. Ali Pour, D. R. Martin, C. M. Hur, B. Zhang, T. Zhou, B. T. Lichter, S. Stanfield, P. Khargonekar, M. A. Al Faruque.</p>
       </div>
       <div class="videoblock">
         <video controls muted playsinline preload="none" poster="assets/video/full_iros.jpg"><source src="assets/video/full_iros.mp4" type="video/mp4"></video>
@@ -190,7 +193,7 @@
       <summary>How it works</summary>
       <div class="prose">
         <ul>
-          <li>The head lidar (a Livox Mid-360) feeds <a href="https://github.com/nvidia-isaac/nvblox">nvblox</a> on the PC, which builds a TSDF mesh in blocks of 5 cm voxels. That reaches about 3.3 m from the lidar.</li>
+          <li>The head lidar (a Livox Mid-360) feeds <a href="https://github.com/nvidia-isaac/nvblox" target="_blank" rel="noopener">nvblox</a> on the PC, which builds a TSDF mesh in blocks of 5 cm voxels. That reaches about 3.3 m from the lidar.</li>
           <li>Only the blocks that changed get sent to the headset, about once a second, over their own reliable channel. The robot's pose goes separately and much more often. Video is lossy and frame-based, and a map has to arrive exactly, so they get separate paths.</li>
           <li>The Quest page (WebXR) draws the blocks around you at real scale. The camera sits on a two-servo neck that turns when you turn your head.</li>
           <li>Moving to the real robot should only mean swapping the sim's sensor publishers for the real drivers. Nothing downstream changes.</li>
@@ -228,6 +231,6 @@
 </main>
 
 <footer class="wrap">© 2026 Chang Min Hur</footer>
-<script src="assets/site.js?v=e0abe26"></script>
+<script src="assets/site.js?v=aadac8d"></script>
 </body>
 </html>
