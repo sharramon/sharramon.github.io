@@ -231,3 +231,5 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--s
 /* Section headings in normal case, no shadow. Only page titles (h1) keep the spaced capitals and offset shadow. */
 h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24px,3vw,32px)}
 .sub{font-size:14.5px;color:var(--muted);margin:-4px 0 14px}
+/* Brand mark: NieR menu-icon style (dark tile, light sword cut out) */
+.nav .brand::before{background-image:url("img/brand_nier.svg");width:26px;height:26px;image-rendering:auto}
