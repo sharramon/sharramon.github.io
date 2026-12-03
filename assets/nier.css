@@ -275,3 +275,6 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 
 /* media boxes: stone tint instead of black while the poster loads */
 .media{background-color:rgba(78,75,66,.16)}
+.media .vcover{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .15s}
+.media .vcover.gone{opacity:0}
+.media .label{z-index:2}

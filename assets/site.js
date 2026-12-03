@@ -108,6 +108,21 @@
       v.style.backgroundSize = fit === 'cover' ? 'cover' : fit === 'fill' ? '100% 100%' : 'contain';
       v.style.backgroundPosition = 'center';
       v.style.backgroundRepeat = 'no-repeat';
+      // Clips in media boxes also get the poster laid on top, removed only once the
+      // first frame is actually on screen. No browser can show black in between.
+      if (!v.parentNode.classList.contains('media') || v.hasAttribute('controls')) return;
+      var cover = document.createElement('img');
+      cover.className = 'vcover'; cover.alt = ''; cover.setAttribute('aria-hidden', 'true');
+      cover.src = v.poster;
+      v.parentNode.insertBefore(cover, v.nextSibling);
+      function reveal() { cover.classList.add('gone'); }
+      function onPlaying() {
+        if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(function () { reveal(); });
+        else setTimeout(reveal, 100);
+      }
+      // An autoplay clip may already be running before this script gets to it.
+      if (!v.paused && v.readyState >= 2) reveal();
+      else v.addEventListener('playing', onPlaying, { once: true });
     });
 
     var loops = root.querySelectorAll('video[data-loop]');
