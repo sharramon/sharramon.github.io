@@ -494,3 +494,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 .steps::before{background:var(--line-strong);height:1px}
 .chapter::before{background:var(--line)}
 .prose h2::before{background:var(--accent)}
+
+/* Time-split bars are back (Chang likes them) */
+.bar.hp .fill{background:linear-gradient(90deg,var(--green),var(--teal))}
+.bar.mp .fill{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.bar.ux .fill{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.bar.xp .fill{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.bars + .worklist{margin-top:18px}
