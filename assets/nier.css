@@ -278,3 +278,9 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 .media .vcover{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .15s}
 .media .vcover.gone{opacity:0}
 .media .label{z-index:2}
+
+/* no marker square on in-text headings (leftover from the old theme) */
+.prose h2::before{content:none}
+.prose h2{padding-top:0}
+/* side-by-side text + video of equal height (JS sizes the video to the text) */
+@media (min-width:901px){.chgrid.match{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start}.chgrid.match .prose h2{margin-top:0}.chgrid.match .videoblock{margin:0;justify-self:end;max-width:100%}}

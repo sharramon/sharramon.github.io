@@ -125,6 +125,20 @@
       else v.addEventListener('playing', onPlaying, { once: true });
     });
 
+    // Text + video side by side: size the video so its top and bottom line up with the text.
+    root.querySelectorAll('.chgrid.match').forEach(function (g) {
+      var prose = g.querySelector('.prose'), box = g.querySelector('.videoblock');
+      if (!prose || !box || !prose.firstElementChild || !window.ResizeObserver) return;
+      function fit() {
+        if (getComputedStyle(g).gridTemplateColumns.split(' ').length < 2) { box.style.width = ''; return; }
+        var top = prose.firstElementChild.getBoundingClientRect().top;
+        var bottom = prose.lastElementChild.getBoundingClientRect().bottom;
+        box.style.width = Math.round(bottom - top) + 'px';
+      }
+      new ResizeObserver(fit).observe(prose);
+      fit();
+    });
+
     var loops = root.querySelectorAll('video[data-loop]');
     if (vio) loops.forEach(function (v) { vio.observe(v); });
     else if (!reduce) loops.forEach(function (v) { v.play(); });
