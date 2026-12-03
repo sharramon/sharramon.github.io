@@ -228,3 +228,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--s
    interactive colour at 60% of full strength instead of 100%. Robotics and XR & Sim unchanged. */
 :root[data-section="side"]{--section-panel:#dad1c0;--section-ink:#5b4f44;--section-accent:#97816e;--section-act:#604d41;--section-tint:155,129,109}
 :root[data-section="writing"]{--section-panel:#d9d1c5;--section-ink:#554d4a;--section-accent:#918583;--section-act:#5a4e51;--section-tint:147,133,135}
+/* Section headings in normal case, no shadow. Only page titles (h1) keep the spaced capitals and offset shadow. */
+h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24px,3vw,32px)}
+.sub{font-size:14.5px;color:var(--muted);margin:-4px 0 14px}
