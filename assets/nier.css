@@ -224,3 +224,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--s
 .nav a.item:hover{background:rgba(78,75,66,.18)}
 .nav a.item.on{background:var(--section-act)}
 .nav a.item.on::before{background:var(--paper-ink);opacity:1}
+/* Side projects and Writing toned down (they read too strong): panels and headings back to the 30% study values,
+   interactive colour at 60% of full strength instead of 100%. Robotics and XR & Sim unchanged. */
+:root[data-section="side"]{--section-panel:#dad1c0;--section-ink:#5b4f44;--section-accent:#97816e;--section-act:#604d41;--section-tint:155,129,109}
+:root[data-section="writing"]{--section-panel:#d9d1c5;--section-ink:#554d4a;--section-accent:#918583;--section-act:#5a4e51;--section-tint:147,133,135}
