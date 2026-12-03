@@ -186,3 +186,35 @@ h1,h2,h3,.prose h3{color:var(--section-ink)}
 .kicker::before,.prose h2::before{background:var(--section-signal);outline:1px solid var(--section-ink);outline-offset:-1px}/* WCAG AA: muted and faint text darkened just enough for 4.5:1 on every section panel and the background.
    Labels stay distinct through VT323 caps, not a lighter grey. */
 :root{--muted:#565247;--faint:#565247}
+/* ---------- Stronger section colour (2026-12-02) ----------
+   Full-strength palette worked back from Color System 05 (prev = (final - 0.7*home) / 0.3).
+   Panels 55%, headings 55%, accent strip 75%. Interactive elements get --section-act:
+   the full-strength ink, darkened only where needed for 4.6:1 with light text and on the background. */
+:root[data-section="home"]{--section-panel:#dad5c2;--section-ink:#4e4a41;--section-accent:#858371;--section-act:#4e4a41;--section-tint:133,131,113}
+:root[data-section="robotics"]{--section-panel:#d3d3c8;--section-ink:#4c5357;--section-accent:#79888f;--section-act:#455461;--section-tint:116,138,153}
+:root[data-section="xr"]{--section-panel:#d1d3c4;--section-ink:#49534c;--section-accent:#769085;--section-act:#415752;--section-tint:113,148,140}
+:root[data-section="side"]{--section-panel:#dacebe;--section-ink:#665347;--section-accent:#a1816c;--section-act:#664c3f;--section-tint:170,128,106}
+:root[data-section="writing"]{--section-panel:#d8cec8;--section-ink:#5b5052;--section-accent:#97868d;--section-act:#5d4d57;--section-tint:156,134,150}
+
+/* nav */
+.nav a.item{background:rgba(var(--section-tint),.16)}
+.nav a.item::before{background:var(--section-act);opacity:.8}
+.nav a.item:hover{background:rgba(var(--section-tint),.34)}
+.nav a.item.on{background:var(--section-act);box-shadow:0 -2px 0 var(--section-act),0 2px 0 var(--section-act)}
+.nav a.item.on::before{background:var(--paper-ink)}
+/* buttons and tabs */
+.btn{background:rgba(var(--section-tint),.2);border-color:rgba(var(--section-tint),.6)}
+.btn:hover,.btn.primary{background:var(--section-act);border-color:var(--section-act);color:var(--paper-ink)}
+.toc a{background:rgba(var(--section-tint),.16)}
+.toc a:hover{background:rgba(var(--section-tint),.34);border-color:var(--section-act)}
+.toc.tabs a.active{background:var(--section-act);border-color:var(--section-act)}
+/* cards: selected and hovered rows */
+.explore .card:hover .body,.cards a.card:hover .body,
+.steps[data-tabs] .step.active .body,.sidecards[data-tabs] .card.active .body{background:var(--section-act)}
+a.card:hover,.card:hover,.step:hover,a.ach:hover,
+.steps[data-tabs] .step.active,.sidecards[data-tabs] .card.active{border-color:var(--section-act)}
+.card .link,.more summary,.more summary::before,.pagenav .next span{color:var(--section-act)}
+.pagenav a:hover{background:var(--section-act);border-color:var(--section-act)}
+/* text links */
+.prose a,.related a{color:var(--section-act);text-decoration-color:rgba(var(--section-tint),.9)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--section-act)}
