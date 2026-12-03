@@ -157,3 +157,32 @@ footer.wrap{display:flex;align-items:center;gap:14px;width:calc(100% - 48px);max
   margin:80px auto 44px;padding:0 16px 0 0;background:var(--panel);border:1px solid var(--line);color:var(--muted);position:relative}
 footer.wrap::before{content:"";flex:none;width:40px;height:40px;background:var(--ink)}
 footer.wrap::after{content:"";position:absolute;left:-1px;right:-1px;top:-14px;height:7px;background:var(--rule) repeat-x}
+
+/* ---------- Section colours (Color System 05, NieR / Wada, 30% foreground) ----------
+   One shared background. Each section only tints panels, headings, active nav,
+   selected rows and diagrams. Final tokens from the colour study, not re-blended. */
+:root{--section-panel:#dad5c2;--section-ink:#4e4a41;--section-accent:#858371;--section-signal:#a7a48d}
+:root[data-section="robotics"]{--section-panel:#d6d4c5;--section-ink:#4d4f4d;--section-accent:#80857d;--section-signal:#aaa387}
+:root[data-section="xr"]{--section-panel:#d5d4c3;--section-ink:#4b4f47;--section-accent:#7f8879;--section-signal:#a6a991}
+:root[data-section="side"]{--section-panel:#dad1c0;--section-ink:#5b4f44;--section-accent:#90826f;--section-signal:#9ca190}
+:root[data-section="writing"]{--section-panel:#d9d1c5;--section-ink:#554d4a;--section-accent:#8c847c;--section-signal:#aba389}
+
+/* panels */
+:root{--panel:var(--section-panel);--panel-solid:var(--section-panel)}
+.card,.step,.ach,.player,.fact,.aside,.diagram,article.prose,.more,.cols>div,.pagenav a{border-top:3px solid var(--section-accent)}
+/* headings */
+h1,h2,h3,.prose h3{color:var(--section-ink)}
+/* active navigation and selected rows */
+.nav a.item.on,.toc.tabs a.active{background:var(--section-ink);border-color:var(--section-ink)}
+.nav a.item.on{box-shadow:0 -2px 0 var(--section-ink),0 2px 0 var(--section-ink)}
+.explore .card:hover .body,.cards a.card:hover .body,
+.steps[data-tabs] .step.active .body,.sidecards[data-tabs] .card.active .body{background:var(--section-ink)}
+.steps[data-tabs] .step.active,.sidecards[data-tabs] .card.active{border-color:var(--section-ink)}
+/* technical diagrams */
+.diagram svg .box{fill:var(--section-panel);stroke:var(--section-ink)}
+.diagram svg .accent,.diagram svg .arrow.hot{stroke:var(--section-ink)}
+.diagram svg .zone{stroke:var(--section-accent)}
+/* signal: small square markers only */
+.kicker::before,.prose h2::before{background:var(--section-signal);outline:1px solid var(--section-ink);outline-offset:-1px}/* WCAG AA: muted and faint text darkened just enough for 4.5:1 on every section panel and the background.
+   Labels stay distinct through VT323 caps, not a lighter grey. */
+:root{--muted:#565247;--faint:#565247}
