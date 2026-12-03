@@ -100,6 +100,16 @@
 
   // Everything that depends on the page's content. Runs on load and after each swap.
   function initPage(root) {
+    // Paint each video's poster behind it too. Browsers (iPhone Safari especially) drop the
+    // poster when playback starts, before the first frame is drawn; this fills that gap.
+    root.querySelectorAll('video[poster]').forEach(function (v) {
+      var fit = getComputedStyle(v).objectFit;
+      v.style.backgroundImage = 'url("' + v.poster + '")';
+      v.style.backgroundSize = fit === 'cover' ? 'cover' : fit === 'fill' ? '100% 100%' : 'contain';
+      v.style.backgroundPosition = 'center';
+      v.style.backgroundRepeat = 'no-repeat';
+    });
+
     var loops = root.querySelectorAll('video[data-loop]');
     if (vio) loops.forEach(function (v) { vio.observe(v); });
     else if (!reduce) loops.forEach(function (v) { v.play(); });

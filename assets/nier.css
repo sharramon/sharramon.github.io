@@ -272,3 +272,6 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 ::view-transition-group(topnav){animation-duration:0s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* media boxes: stone tint instead of black while the poster loads */
+.media{background-color:rgba(78,75,66,.16)}
