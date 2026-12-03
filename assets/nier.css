@@ -254,3 +254,14 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 .aside.corp{display:flex;align-items:center;gap:26px}
 .corp-mark{flex:none;width:72px;height:auto;fill:var(--section-ink)}
 @media (max-width:560px){.aside.corp{flex-direction:column;align-items:flex-start;gap:16px}.corp-mark{width:56px}}
+/* nav tab icons: tile with the glyph cut out (mask), inverts on the active tab */
+.nav a.item{padding-left:34px}
+.nav a.item::before{left:9px;width:17px;height:17px;margin-top:-8.5px;background:var(--ink);opacity:.85;-webkit-mask:var(--ico) center/100% 100% no-repeat;mask:var(--ico) center/100% 100% no-repeat}
+.nav a.item:hover::before{opacity:1}
+.nav a.item.on::before{background:var(--paper-ink);opacity:1}
+@media (max-width:960px){.nav a.item{padding-left:27px}.nav a.item::before{left:7px;width:14px;height:14px;margin-top:-7px}}
+.nav a.item[href$="index.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M12 3L21 12L12 21L3 12Z M10 10h4v4h-4z'/%3E%3C/svg%3E")}
+.nav a.item[href$="robotics.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M5 7h14v13H5Z M8 11h3v3H8Z M13 11h3v3h-3Z M11 3h2v3h-2Z'/%3E%3C/svg%3E")}
+.nav a.item[href$="xr.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M3 8h18v8h-6l-3-3-3 3H3Z'/%3E%3C/svg%3E")}
+.nav a.item[href$="side.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M4 13h7v7H4Z M13 13h7v7h-7Z M13 4h7v7h-7Z'/%3E%3C/svg%3E")}
+.nav a.item[href$="writing.html"]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 0h24v24H0Z M12 2L19 11L12 22L5 11Z M12 8.4a1.6 1.6 0 1 0 .001 0Z M11.3 12h1.4v8h-1.4Z'/%3E%3C/svg%3E")}
