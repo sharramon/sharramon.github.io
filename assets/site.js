@@ -144,7 +144,7 @@
         for (var i = 0; i < 14; i++) {
           t = (lo + hi) / 2;
           g.style.gridTemplateColumns = t + 'px ' + (W - gap - t) + 'px';
-          if (textH() > W - gap - t) lo = t; else hi = t;
+          if (textH() < W - gap - t) lo = t; else hi = t; // video space too big: widen the text
         }
         t = hi;
         g.style.gridTemplateColumns = t + 'px ' + (W - gap - t) + 'px';
