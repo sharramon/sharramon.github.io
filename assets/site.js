@@ -1,21 +1,17 @@
-// Autoplay muted loops only while on screen (never for reduced-motion users),
-// and highlight the nav item for the section you're reading.
+// Site script. The nav and background stay loaded: clicking a page link fetches that page
+// and swaps only <main> and the footer. Page setup (video autoplay, tab panels, essay
+// sections) runs again on each swapped-in page.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var loops = document.querySelectorAll('video[data-loop]');
-  if ('IntersectionObserver' in window) {
-    var vio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting && !reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
-      });
-    }, { threshold: 0.25 });
-    loops.forEach(function (v) { vio.observe(v); });
-  } else if (!reduce) {
-    loops.forEach(function (v) { v.play(); });
-  }
+  // Autoplay muted loops only while on screen (never for reduced-motion users).
+  var vio = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && !reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 }) : null;
 
   // While scrolling, mark the page so hover effects (achievement lift) don't fire on every card passed.
   var scrollTimer;
@@ -25,43 +21,26 @@
     scrollTimer = setTimeout(function () { document.documentElement.classList.remove('scrolling'); scrollTimer = null; }, 150);
   }, { passive: true });
 
-  // Phone nav is a sideways-scrolling strip. Keep its position across page loads,
+  // Phone nav is a sideways-scrolling strip. Keep its position across full page loads,
   // and make sure the current page's tab is visible.
   var strip = document.querySelector('.nav .wrap');
-  if (strip && strip.scrollWidth > strip.clientWidth) {
-    var saved = null;
-    try { saved = sessionStorage.getItem('navX'); } catch (e) {}
-    if (saved !== null) strip.scrollLeft = +saved;
+  function showCurrentTab() {
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
     var on = strip.querySelector('a.item.on');
-    if (on) {
-      var sr = strip.getBoundingClientRect(), r = on.getBoundingClientRect();
-      if (r.left < sr.left || r.right > sr.right) strip.scrollLeft += r.left - sr.left - (sr.width - r.width) / 2;
-    }
+    if (!on) return;
+    var sr = strip.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (r.left < sr.left || r.right > sr.right) strip.scrollLeft += r.left - sr.left - (sr.width - r.width) / 2;
   }
-  function saveStrip() { if (strip) try { sessionStorage.setItem('navX', strip.scrollLeft); } catch (e) {} }
-  window.addEventListener('pagehide', saveStrip);
-  if (strip) strip.addEventListener('click', saveStrip);
-
-  // Start loading a page as soon as a finger or pointer lands on its link.
-  // This only downloads it; the page opens on a normal tap, so cancelling still works.
-  var fetched = {};
-  var canPrefetch = (function () { try { return document.createElement('link').relList.supports('prefetch'); } catch (e) { return false; } })();
-  function warm(e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.origin !== location.origin || a.target || /\.(jpe?g|png|mp4|pdf)$/i.test(a.pathname)) return;
-    var url = a.href.split('#')[0];
-    if (url === location.href.split('#')[0] || fetched[url]) return;
-    fetched[url] = true;
-    if (canPrefetch) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = url; document.head.appendChild(l); }
-    else if (window.fetch) fetch(url, { credentials: 'same-origin' }).catch(function () {});
+  if (strip) {
+    try { var saved = sessionStorage.getItem('navX'); if (saved !== null) strip.scrollLeft = +saved; } catch (e) {}
+    showCurrentTab();
+    window.addEventListener('pagehide', function () { try { sessionStorage.setItem('navX', strip.scrollLeft); } catch (e) {} });
   }
-  document.addEventListener('touchstart', warm, { passive: true });
-  document.addEventListener('mouseover', warm);
 
   // Tabs: buttons that each show one panel, so pages don't become one long scroll.
   // opts.none: start with nothing open. opts.top: element to scroll back to.
   // opts.pager: add a "Next" link at the end of each panel.
-  function setupTabs(buttons, panels, opts) {
+  function setupTabs(root, buttons, panels, opts) {
     opts = opts || {};
     if (!buttons.length) return;
     document.body.classList.add('tabbed');
@@ -81,10 +60,10 @@
           panels[j].querySelectorAll('iframe').forEach(function (f) { f.dataset.played = '1'; });
         }
       });
-      var hint = document.querySelector('.tabhint'); if (hint) hint.style.display = 'none';
+      var hint = root.querySelector('.tabhint'); if (hint) hint.style.display = 'none';
       if (how === 'load') return;
       var target = (how && how.nodeType) ? how : null;
-      if (history.replaceState) history.replaceState(null, '', '#' + (target ? target.id : ids[i]));
+      if (history.replaceState) history.replaceState(history.state, '', '#' + (target ? target.id : ids[i]));
       if (target) { target.scrollIntoView({ behavior: smooth, block: 'start' }); return; }
       var anchor = opts.top || panels[i], top = anchor.getBoundingClientRect().top;
       if (top < 0 || top > window.innerHeight * 0.8) anchor.scrollIntoView({ behavior: smooth, block: 'start' });
@@ -94,7 +73,7 @@
       a.addEventListener('click', function (e) { e.preventDefault(); show(i, 'click'); });
     });
     // In-text links (references, figures) open the panel that holds their target.
-    document.addEventListener('click', function (e) {
+    root.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a || buttons.indexOf(a) >= 0 || a.hasAttribute('data-next')) return;
       var t = document.getElementById(a.getAttribute('href').slice(1));
@@ -119,48 +98,128 @@
     if (start >= 0) show(start, (hashEl && ids.indexOf(hash) < 0) ? hashEl : 'load');
   }
 
-  // Robotics steps and side-project cards: each button's href names its panel.
-  document.querySelectorAll('[data-tabs]').forEach(function (box) {
-    var btns = [].slice.call(box.querySelectorAll('a[href^="#"]'));
-    var pans = btns.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    if (pans.some(function (p) { return !p; })) return;
-    setupTabs(btns, pans, { none: box.getAttribute('data-tabs') === 'none' });
-  });
+  // Everything that depends on the page's content. Runs on load and after each swap.
+  function initPage(root) {
+    var loops = root.querySelectorAll('video[data-loop]');
+    if (vio) loops.forEach(function (v) { vio.observe(v); });
+    else if (!reduce) loops.forEach(function (v) { v.play(); });
 
-  // Essays: split the article at each h2 the contents list points to.
-  var toc = document.querySelector('nav.toc'), art = document.querySelector('article.prose');
-  if (toc && art) {
-    var tlinks = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
-    var heads = tlinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    if (heads.every(function (h) { return h && h.tagName === 'H2' && art.contains(h); })) {
-      var sections = [], cur = document.createElement('section');
-      cur.className = 'tabpanel'; sections.push(cur);
-      [].slice.call(art.childNodes).forEach(function (n) {
-        if (heads.indexOf(n) >= 0 && cur.querySelector('h2')) {
-          cur = document.createElement('section'); cur.className = 'tabpanel'; sections.push(cur);
-        }
-        cur.appendChild(n);
-      });
-      sections.forEach(function (s) { art.appendChild(s); });
-      var pans2 = heads.map(function (h) { return h.parentNode; });
-      toc.classList.add('tabs');
-      setupTabs(tlinks, pans2, { top: toc, pager: true });
+    // Robotics steps and side-project cards: each button's href names its panel.
+    root.querySelectorAll('[data-tabs]').forEach(function (box) {
+      var btns = [].slice.call(box.querySelectorAll('a[href^="#"]'));
+      var pans = btns.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      if (pans.some(function (p) { return !p; })) return;
+      setupTabs(root, btns, pans, { none: box.getAttribute('data-tabs') === 'none' });
+    });
+
+    // Essays: split the article at each h2 the contents list points to.
+    var toc = root.querySelector('nav.toc'), art = root.querySelector('article.prose');
+    if (toc && art) {
+      var tlinks = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+      var heads = tlinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      if (heads.every(function (h) { return h && h.tagName === 'H2' && art.contains(h); })) {
+        var sections = [], cur = document.createElement('section');
+        cur.className = 'tabpanel'; sections.push(cur);
+        [].slice.call(art.childNodes).forEach(function (n) {
+          if (heads.indexOf(n) >= 0 && cur.querySelector('h2')) {
+            cur = document.createElement('section'); cur.className = 'tabpanel'; sections.push(cur);
+          }
+          cur.appendChild(n);
+        });
+        sections.forEach(function (s) { art.appendChild(s); });
+        var pans2 = heads.map(function (h) { return h.parentNode; });
+        toc.classList.add('tabs');
+        setupTabs(root, tlinks, pans2, { top: toc, pager: true });
+      }
     }
   }
+  var main = document.querySelector('main');
+  if (main) initPage(main);
 
-  var items = [].slice.call(document.querySelectorAll('.nav a.item[href^="#"]'));
-  var targets = items.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  if (!items.length) return;
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var line = window.innerHeight * 0.35, current = -1;
-    targets.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) current = i; });
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) current = targets.length - 1;
-    items.forEach(function (a, i) { a.classList.toggle('on', i === current); });
+  // ---- Page swaps ----
+  if (!window.fetch || !window.DOMParser || !history.pushState || !main || !strip) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  var pages = {};
+  function get(url) {
+    if (!pages[url]) {
+      pages[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      });
+      pages[url].catch(function () { delete pages[url]; });
+    }
+    return pages[url];
   }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  function pageLink(a) {
+    return a && a.origin === location.origin && !a.target && !a.hasAttribute('download') &&
+      /(\.html|\/)$/.test(a.pathname) && a.pathname.indexOf('/_') < 0;
+  }
+  function noHash(u) { return u.split('#')[0]; }
+  function rememberScroll() { history.replaceState({ y: window.scrollY }, ''); }
+
+  var curPath = location.pathname, seq = 0;
+  function go(url, push, y) {
+    var id = ++seq;
+    if (push) rememberScroll();
+    get(noHash(url)).then(function (html) {
+      if (id !== seq) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var newMain = doc.querySelector('main'), newNav = doc.querySelector('.nav .wrap');
+      if (!newMain || !newNav) throw new Error('not a site page');
+      function apply() {
+        if (push) history.pushState({ y: 0 }, '', url);
+        curPath = location.pathname;
+        document.title = doc.title;
+        document.documentElement.setAttribute('data-section', doc.documentElement.getAttribute('data-section') || '');
+        // Same nav element; only its links and highlighted tab change.
+        var olds = strip.querySelectorAll('a'), news = newNav.querySelectorAll('a');
+        if (olds.length === news.length) {
+          for (var i = 0; i < olds.length; i++) {
+            olds[i].setAttribute('href', news[i].getAttribute('href'));
+            olds[i].className = news[i].className;
+          }
+        } else strip.innerHTML = newNav.innerHTML;
+        document.body.classList.remove('tabbed');
+        if (vio) vio.disconnect();
+        main.querySelectorAll('video').forEach(function (v) { v.pause(); });
+        var m = document.adoptNode(newMain);
+        main.parentNode.replaceChild(m, main); main = m;
+        var foot = document.querySelector('body > footer'), newFoot = doc.querySelector('body > footer');
+        if (foot && newFoot) foot.parentNode.replaceChild(document.adoptNode(newFoot), foot);
+        initPage(main);
+        var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        // 'instant': the stylesheet sets smooth scrolling, which would animate from the old page's position.
+        if (h && typeof y !== 'number') h.scrollIntoView({ behavior: 'instant', block: 'start' });
+        else window.scrollTo({ top: y || 0, behavior: 'instant' });
+        showCurrentTab();
+      }
+      if (document.startViewTransition && !reduce) document.startViewTransition(apply);
+      else apply();
+    }).catch(function () { if (id === seq) location.href = url; });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!pageLink(a)) return;
+    if (a.pathname === location.pathname && a.hash) return; // a jump within this page
+    e.preventDefault();
+    if (noHash(a.href) === noHash(location.href)) { window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' }); return; }
+    go(a.href, true);
+  });
+
+  window.addEventListener('popstate', function (e) {
+    if (location.pathname === curPath) return; // only the #hash changed
+    go(location.href, false, e.state && typeof e.state.y === 'number' ? e.state.y : 0);
+  });
+
+  // Start loading a page as soon as a finger or pointer lands on its link.
+  // This only downloads it; the page opens on a normal tap, so cancelling still works.
+  function warm(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (pageLink(a) && a.pathname !== location.pathname) get(noHash(a.href)).catch(function () {});
+  }
+  document.addEventListener('touchstart', warm, { passive: true });
+  document.addEventListener('mouseover', warm);
 })();
