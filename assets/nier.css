@@ -233,3 +233,6 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 .sub{font-size:14.5px;color:var(--muted);margin:-4px 0 14px}
 /* Brand mark: NieR menu-icon style (dark tile, light sword cut out) */
 .nav .brand::before{background-image:url("img/brand_nier.svg");width:26px;height:26px;image-rendering:auto}
+/* Step cards: text area stretches to the card bottom, so the selected (dark) fill covers the whole card
+   even when its text is shorter than its neighbours'. */
+.step .body{flex:1}
