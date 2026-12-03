@@ -126,17 +126,33 @@
     });
 
     // Text + video side by side: size the video so its top and bottom line up with the text.
+    // The text column's width is searched so the square video fills the rest of the row
+    // at exactly the text's height (no dead space between them).
     root.querySelectorAll('.chgrid.match').forEach(function (g) {
       var prose = g.querySelector('.prose'), box = g.querySelector('.videoblock');
       if (!prose || !box || !prose.firstElementChild || !window.ResizeObserver) return;
-      function fit() {
-        if (getComputedStyle(g).gridTemplateColumns.split(' ').length < 2) { box.style.width = ''; return; }
-        var top = prose.firstElementChild.getBoundingClientRect().top;
-        var bottom = prose.lastElementChild.getBoundingClientRect().bottom;
-        box.style.width = Math.round(bottom - top) + 'px';
+      var wide = window.matchMedia('(min-width:901px)'), lastW = -1;
+      function textH() {
+        return prose.lastElementChild.getBoundingClientRect().bottom - prose.firstElementChild.getBoundingClientRect().top;
       }
-      new ResizeObserver(fit).observe(prose);
-      fit();
+      function fit(force) {
+        var W = g.clientWidth;
+        if (W === lastW && force !== true) return;
+        lastW = W;
+        if (!wide.matches) { g.style.gridTemplateColumns = ''; box.style.width = ''; return; }
+        var gap = parseFloat(getComputedStyle(g).columnGap) || 40, lo = W * 0.4, hi = W * 0.75, t;
+        for (var i = 0; i < 14; i++) {
+          t = (lo + hi) / 2;
+          g.style.gridTemplateColumns = t + 'px ' + (W - gap - t) + 'px';
+          if (textH() > W - gap - t) lo = t; else hi = t;
+        }
+        t = hi;
+        g.style.gridTemplateColumns = t + 'px ' + (W - gap - t) + 'px';
+        box.style.width = Math.round(Math.min(textH(), W - gap - t)) + 'px';
+      }
+      new ResizeObserver(fit).observe(g);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(true); });
+      fit(true);
     });
 
     var loops = root.querySelectorAll('video[data-loop]');
