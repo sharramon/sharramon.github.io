@@ -291,3 +291,4 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 .prose.story .voice{margin:22px 0;padding:4px 0 4px 20px;border-left:3px solid rgba(78,75,66,.35);font-style:italic}
 .prose.story .voice p{margin:0 0 .8em}
 .prose.story .voice p:last-child{margin-bottom:0}
+.card .excerpt{font-style:italic}
