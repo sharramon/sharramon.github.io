@@ -286,3 +286,8 @@ h2{text-transform:none;letter-spacing:.01em;text-shadow:none;font-size:clamp(24p
 @media (min-width:901px){.chgrid.match{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start}.chgrid.match .prose h2{margin-top:0}.chgrid.match .videoblock{margin:0;justify-self:end;max-width:100%}}
 /* proof photos: columns in proportion to each photo's aspect ratio so both are the same height */
 @media (min-width:761px){.proof{grid-template-columns:1.679fr 1.333fr}}
+/* fiction pages */
+.prose.poem p{font-size:18px;line-height:1.85;margin:0 0 1.6em}
+.prose.story .voice{margin:22px 0;padding:4px 0 4px 20px;border-left:3px solid rgba(78,75,66,.35);font-style:italic}
+.prose.story .voice p{margin:0 0 .8em}
+.prose.story .voice p:last-child{margin-bottom:0}
